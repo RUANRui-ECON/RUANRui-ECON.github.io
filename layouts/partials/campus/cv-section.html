@@ -1,0 +1,7 @@
+{{- $section := "" -}}
+{{- $parts := split .Page.RawContent (printf "## %s" .Heading) -}}
+{{- if gt (len $parts) 1 -}}
+  {{- $section = index $parts 1 -}}
+  {{- with .Next }}{{ $section = index (split $section (printf "## %s" .)) 0 }}{{ end -}}
+{{- end -}}
+{{- return $section -}}

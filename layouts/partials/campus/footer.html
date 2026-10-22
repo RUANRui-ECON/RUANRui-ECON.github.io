@@ -1,0 +1,15 @@
+<footer class="wrap">
+  <section class="contact">
+    <p><strong>中央财经大学<br>中国财政发展协同创新中心</strong></p>
+    <p>北京市昌平区高教园<br>沙河校区学院楼 10 号楼 133</p>
+    <p><a href="mailto:{{ .Site.Params.author.email }}">{{ .Site.Params.author.email }}</a><br>Office Hour：周二 14:00–17:00</p>
+  </section>
+  <div class="copyright"><span>© {{ now.Year }} 阮睿 Rui Ruan</span>
+    <nav aria-label="其他内容">
+      {{- with .Site.GetPage "/categories/媒体" }}<a href="{{ .RelPermalink }}">媒体文章</a>　{{ end -}}
+      {{- with .Site.GetPage "/tags" }}<a href="{{ .RelPermalink }}">标签</a>　{{ end -}}
+      {{- with .Site.GetPage "/categories" }}<a href="{{ .RelPermalink }}">分类</a>　{{ end -}}
+      <a href="#top">返回顶部 ↑</a>
+    </nav>
+  </div>
+</footer>

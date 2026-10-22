@@ -1,0 +1,31 @@
+{{- $cv := .Site.GetPage "/about" -}}
+{{- $publications := partial "campus/cv-section.html" (dict "Page" $cv "Heading" "发表论文" "Next" "工作论文") -}}
+{{- $notes := dict "cn17" "宏观经济政策沟通与预期管理：来自新闻发布会的证据" "cn16" "经济政策不确定性感知与货币政策有效性" "cn14" "财政预算绩效管理改革公告和城投债信用利差" "cn13" "安全与效益可以兼得" "cn12" "上游垄断与市场化改革的“供给悖论”" "cn9" "如何行政发包" "cn7" "企业数字化转型与经济政策不确定性感知" "cn6" "宏观经济感知、货币政策与微观企业投融资行为" "cn5" "资本市场开放能否提高企业信息披露质量" "cn3" "企业不确定性感知、投资决策和金融资产配置" "en4" "New event and old antidote" "en2" "State-owned Enterprises in China as Macroeconomic Stabilizers" -}}
+<div class="wrap page-heading"><h1>研究成果 <span class="english" lang="en">Research</span></h1><p>关注财政政策、地方政府行为、宏观政策沟通与预期管理。</p></div>
+<div class="wrap page-content" data-search-scope>
+  <div class="toolbar"><div class="filters" role="group" aria-label="论文语言">
+    <button class="filter" type="button" data-filter="all" aria-pressed="true">全部论文</button><button class="filter" type="button" data-filter="cn" aria-pressed="false">中文</button><button class="filter" type="button" data-filter="en" aria-pressed="false">English</button>
+  </div><label class="search-label">搜索<input type="search" aria-label="检索论文、作者或期刊" placeholder="检索论文、作者或期刊" autocomplete="off"></label></div>
+  <p class="result-count" data-result-count aria-live="polite"></p><p class="empty" data-empty hidden>没有匹配的内容，请更换关键词或分类。</p>
+  <div class="pub-content" data-filter-list>
+  {{- range slice (dict "key" "cn" "title" "中文论文" "marker" "### 中文") (dict "key" "en" "title" "英文论文" "marker" "### 英文") -}}
+    {{- $lang := .key -}}{{- $chunk := "" -}}
+    {{- $parts := split $publications .marker -}}
+    {{- if gt (len $parts) 1 }}{{ $chunk = index (split (index $parts 1) "### ") 0 }}{{ end -}}
+    <section data-entry-section><h2 class="pub-section-title">{{ .title }}</h2>
+    {{- range findRE `(?m)^\[[0-9]+\].+$` $chunk -}}
+      {{- $number := replaceRE `^\[([0-9]+)\].*` "${1}" . -}}
+      {{- $reference := replaceRE `^\[[0-9]+\]\s*` "" . -}}
+      <article class="publication" data-entry data-group="{{ $lang }}" data-search="{{ $reference | plainify }}">
+        {{ $cv.RenderString (dict "display" "block") $reference }}
+        {{- with index $notes (printf "%s%s" $lang $number) }}{{ with $.Site.GetPage (printf "/posts/%s" .) }}<a class="paper-note" href="{{ .RelPermalink }}">阅读长摘要</a>{{ end }}{{ end -}}
+      </article>
+    {{- end -}}
+    </section>
+  {{- end -}}
+  </div>
+  <section class="working"><h2>工作论文</h2>{{ $cv.RenderString (dict "display" "block") (partial "campus/cv-section.html" (dict "Page" $cv "Heading" "工作论文" "Next" "科学研究")) }}</section>
+  <h2 class="pub-section-title">按研究主题阅读长摘要</h2>
+  <div class="topic-links">{{ range .Data.Terms.ByCount }}<a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span>{{ .Count }} 篇</span></a>{{ end }}</div>
+  <p class="section-note">论文目录与工作论文状态沿用<a class="textlink" href="{{ $cv.RelPermalink }}">完整学术简历</a>。</p>
+</div>

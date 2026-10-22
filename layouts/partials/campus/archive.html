@@ -1,0 +1,11 @@
+{{- $title := partial "campus/title.html" . -}}
+{{- $all := and (eq .Kind "section") (eq .Section "posts") -}}
+<div class="wrap page-heading"><h1>{{ $title }}{{ if $all }} <span class="english" lang="en">Writing</span>{{ end }}</h1><p>{{ if $all }}论文长摘要、教学笔记与公共议题的思考。{{ else }}浏览与“{{ $title }}”相关的文章。{{ end }}</p></div>
+<div class="wrap page-content" data-search-scope>
+  <div class="toolbar"><div class="filters" role="group" aria-label="分类筛选">
+    <button type="button" class="filter" data-filter="all" aria-pressed="true">全部</button>
+    {{- if $all }}{{ range slice "科学研究" "评论" "教学笔记" "媒体" }}<button type="button" class="filter" data-filter="{{ . }}" aria-pressed="false">{{ if eq . "科学研究" }}研究长摘要{{ else if eq . "媒体" }}媒体文章{{ else }}{{ . }}{{ end }}</button>{{ end }}{{ end -}}
+  </div><label class="search-label">搜索<input type="search" aria-label="检索标题、作者或关键词" placeholder="检索标题、作者或关键词" autocomplete="off"></label></div>
+  <p class="result-count" data-result-count aria-live="polite"></p><p class="empty" data-empty hidden>没有匹配的内容，请更换关键词或分类。</p>
+  <div data-filter-list>{{ range (where .Pages "Kind" "page").ByDate.Reverse }}{{ partial "campus/archive-entry.html" . }}{{ end }}</div>
+</div>

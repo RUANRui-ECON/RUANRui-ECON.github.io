@@ -1,6 +1,3 @@
 {{- $destination := .Destination -}}
-{{- with dict "Path" $destination "Resources" .Page.Resources | partial "function/resource.html" -}}
-    {{- $destination = .RelPermalink -}}
-{{- end -}}
-{{- $options := dict "Destination" $destination "Title" .Title "Content" .Text -}}
-{{- partial "plugin/a.html" $options -}}
+{{- with .Page.Resources.GetMatch .Destination }}{{ $destination = .RelPermalink }}{{ end -}}
+<a href="{{ $destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if (urls.Parse $destination).Host }} target="_blank" rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>

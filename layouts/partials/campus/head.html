@@ -1,0 +1,29 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{- $title := .Site.Title -}}
+{{- if not .IsHome }}{{ $title = printf "%s · 阮睿 Rui Ruan" (partial "campus/title.html" .) }}{{ end -}}
+{{- $description := .Description | default .Params.summary | default .Site.Params.description | plainify -}}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+<meta name="theme-color" content="#346b56">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:locale" content="zh_CN">
+{{- $campus := resources.Get "campus/campus.webp" -}}
+<meta property="og:image" content="{{ $campus.Permalink }}">
+{{ if .IsHome }}<link rel="preload" as="image" href="{{ $campus.RelPermalink }}">{{ end }}
+{{- with resources.Get "campus/favicon.svg" }}<link rel="icon" type="image/svg+xml" href="{{ .RelPermalink }}">{{ end -}}
+{{- with resources.Get "campus/site.css" | minify }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end -}}
+{{- with resources.Get "campus/hugo.css" | minify }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end -}}
+{{- with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" href="{{ .RelPermalink }}">{{ end -}}
+{{- if .Site.Params.page.math.enable -}}
+  {{- with resources.Get "lib/katex/katex.min.css" }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end -}}
+  {{- range resources.Match "lib/katex/fonts/*" }}{{ $published := .RelPermalink }}{{ end -}}
+  {{- with resources.Get "lib/katex/katex.min.js" }}<script src="{{ .RelPermalink }}" defer></script>{{ end -}}
+  {{- with resources.Get "lib/katex/contrib/auto-render.min.js" }}<script src="{{ .RelPermalink }}" defer></script>{{ end -}}
+  {{- with resources.Get "campus/math.js" | minify }}<script src="{{ .RelPermalink }}" defer></script>{{ end -}}
+{{- end -}}
+{{- with resources.Get "campus/site.js" | minify }}<script src="{{ .RelPermalink }}" defer></script>{{ end -}}

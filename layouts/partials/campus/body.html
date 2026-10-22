@@ -1,0 +1,7 @@
+{{- $body := .Content -}}
+{{- $body = replaceRE `<(/?)h1(\s[^>]*)?>` `<${1}h2${2}>` $body -}}
+{{- $body = replaceRE `<table([^>]*)>` `<div class="table-scroll" role="region" aria-label="资料表格" tabindex="0"><table${1}>` $body -}}
+{{- $body = replace $body "</table>" "</table></div>" -}}
+{{- $body = replaceRE `<a([^>]*)href="#_ftn([0-9]+)"` `<a id="_ftnref${2}"${1}href="#_ftn${2}"` $body -}}
+{{- $body = replaceRE `<a([^>]*)href="#_ftnref([0-9]+)"` `<a id="_ftn${2}"${1}href="#_ftnref${2}"` $body -}}
+{{- return ($body | safeHTML) -}}

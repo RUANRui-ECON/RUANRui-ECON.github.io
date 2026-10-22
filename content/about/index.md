@@ -237,7 +237,9 @@ Office Hour: 周二下午14 : 00 - 17 : 00
 
 ### 期刊论文评审
 
-《经济学（季刊）》《世界经济》《金融研究》《财贸经济》《经济理论与经济管理》《财政研究》《当代财经》《金融监管研究》、International Review of Economics and Finance、International Review of Financial Analysis匿名审稿专家。
+《经济学（季刊）》《世界经济》《金融研究》《财贸经济》《经济理论与经济管理》《财政研究》《当代财经》《金融监管研究》、Journal of Economic Surveys、International Review of Economics and Finance、International Review of Financial Analysis匿名审稿专家。
+
+《财贸研究》青年编委
 
 ## 媒体文章
 

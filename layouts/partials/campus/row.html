@@ -1,0 +1,6 @@
+<article class="research-row">
+  <p class="meta">{{ .Params.subtitle | default (.Date.Format "2006") }}</p>
+  <h3><a href="{{ .RelPermalink }}">{{ partial "campus/title.html" . }}</a></h3>
+  {{- with .Params.author }}<p class="authors">{{ . }}</p>{{ end -}}
+  {{- with .Params.summary }}<p class="paper-summary">{{ . | plainify | truncate 125 }}</p>{{ end -}}
+</article>

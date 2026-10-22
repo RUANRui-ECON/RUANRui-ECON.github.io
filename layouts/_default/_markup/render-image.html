@@ -1,10 +1,5 @@
-{{- if .Title -}}
-    <figure>
-        {{- dict "Src" .Destination "Title" .Text "Caption" .Title "Linked" true "Resources" .Page.Resources | partial "plugin/img.html" -}}
-        <figcaption class="image-caption">
-            {{- .Title | safeHTML -}}
-        </figcaption>
-    </figure>
-{{- else -}}
-    {{- dict "Src" .Destination "Title" .Text "Resources" .Page.Resources | partial "plugin/img.html" -}}
-{{- end -}}
+{{- $src := .Destination -}}
+{{- with .Page.Resources.GetMatch .Destination }}{{ $src = .RelPermalink }}{{ end -}}
+{{- if .Title }}<figure>{{ end -}}
+<img src="{{ $src | safeURL }}" alt="{{ .Text | default "文章配图" }}" loading="lazy">
+{{- if .Title }}<figcaption>{{ .Title }}</figcaption></figure>{{ end -}}

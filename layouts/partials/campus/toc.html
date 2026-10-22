@@ -1,0 +1,3 @@
+{{- if gt (len (findRE `<li>` .TableOfContents)) 1 -}}
+<aside class="toc" aria-label="本页目录"><details open><summary>本页目录</summary>{{ .TableOfContents }}</details></aside>
+{{- end -}}

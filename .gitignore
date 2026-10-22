@@ -1,1 +1,7 @@
 .worktrees/
+/sites/
+/.preview-campus/
+/public/
+/resources/
+/.hugo_build.lock
+__pycache__/

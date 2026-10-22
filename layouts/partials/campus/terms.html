@@ -1,0 +1,3 @@
+{{- $title := .Title -}}{{- if eq .Type "tags" }}{{ $title = "标签" }}{{ else if eq .Type "categories" }}{{ $title = "分类" }}{{ end -}}
+<div class="wrap page-heading"><h1>{{ $title }}</h1><p>按{{ $title }}查找内容。</p></div>
+<div class="wrap page-content"><div class="topic-links">{{ range .Data.Terms.ByCount }}<a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span>{{ .Count }} 篇</span></a>{{ end }}</div></div>

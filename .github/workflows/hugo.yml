@@ -55,7 +55,12 @@ jobs:
         run: |
           hugo \
             --minify \
+            --cleanDestinationDir \
             --baseURL "${{ steps.pages.outputs.base_url }}/"
+      - name: Verify content and local links
+        run: |
+          python3 -m unittest discover -s tests -p 'test_*.py'
+          python3 tests/verify_site.py --root public
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

@@ -1,0 +1,10 @@
+{{- $cv := .Site.GetPage "/about" -}}
+{{- $courses := partial "campus/cv-section.html" (dict "Page" $cv "Heading" "讲授课程" "Next" "教育经历") -}}
+{{- $posts := where .Site.RegularPages "Type" "posts" -}}
+<div class="wrap page-heading"><h1>教学 <span class="english" lang="en">Teaching</span></h1><p>课程与学习笔记。</p></div>
+<div class="wrap page-content"><div class="teaching-layout"><div>
+  <h2 class="pub-section-title">讲授课程</h2><div class="course-grid">{{ range findRE `(?m)^-\s+.+$` $courses }}<div class="course">{{ replaceRE `^-\s+` "" . }}</div>{{ end }}</div>
+  <div class="section-head"><h2>教学与方法笔记</h2></div>{{ range where $posts "Params.categories" "intersect" (slice "教学笔记") }}{{ partial "campus/note.html" . }}{{ end }}
+  <h2 class="pub-section-title">给学生的文章</h2>{{ range first 3 (where $posts "Params.categories" "intersect" (slice "评论")) }}{{ partial "campus/note.html" . }}{{ end }}
+  <h2 class="pub-section-title">按课程浏览</h2><div class="topic-links">{{ range .Data.Terms.ByCount }}<a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span>{{ .Count }} 篇</span></a>{{ end }}</div>
+</div><aside class="teaching-aside"><h2>研究与学习</h2><p>研究的道是很简单的，只有两点，一是实事求是，二是遵从内心。</p><p>希望学生具备自我驱动和求知欲，对编程、数学、英语没有恐惧感。</p><a class="textlink" href="{{ $cv.RelPermalink }}#教学成果">教学成果与学生培养</a></aside></div></div>

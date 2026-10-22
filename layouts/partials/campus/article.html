@@ -1,0 +1,28 @@
+{{- $title := partial "campus/title.html" . -}}
+<div class="wrap page-heading article-heading">
+  <div class="breadcrumb"><a href="{{ .Site.Home.RelPermalink }}">首页</a> / <a href="{{ with .Site.GetPage "/posts" }}{{ .RelPermalink }}{{ end }}">文章</a></div>
+  <h1>{{ $title }}</h1>
+  <div class="article-meta"><span>{{ .Params.author | default .Site.Params.author.name }}</span><span>发布于 {{ .Date.Format "2006-01-02" }}</span>{{ with .Params.subtitle }}<span>{{ . }}</span>{{ end }}</div>
+</div>
+<div class="wrap page-content"><div class="article-layout">
+  <article class="prose" data-source="{{ .File.Path }}">
+    {{ partial "campus/body.html" . }}
+    <div class="reading-footer"><a href="{{ with .Site.GetPage "/posts" }}{{ .RelPermalink }}{{ end }}">返回文章目录</a><a href="{{ with .Site.GetPage "/research_topics" }}{{ .RelPermalink }}{{ end }}">研究成果</a><a href="#top">返回顶部 ↑</a></div>
+  </article>
+  <div class="article-side">
+    {{- $cover := "" -}}
+    {{- with .Resources.GetMatch "featured-image" }}{{ $cover = .RelPermalink }}{{ end -}}
+    {{- if not $cover -}}
+      {{- range .Params.resources -}}
+        {{- if and (eq .name "featured-image") .src -}}
+          {{- $folder := replace $.File.Dir "\\" "/" -}}
+          {{- if fileExists (printf "content/%s%s" $folder .src) }}{{ $cover = printf "%s%s" $folder .src | relURL }}{{ end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- with $cover -}}
+      <a class="source-cover" href="{{ . }}" target="_blank" rel="noopener"><img src="{{ . }}" alt="{{ $title }}原文配图" loading="lazy"><span>查看原文配图 ↗</span></a>
+    {{- end -}}
+    {{ partial "campus/toc.html" . }}
+  </div>
+</div></div>

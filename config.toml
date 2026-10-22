@@ -70,25 +70,29 @@ hasCJKLanguage = true
 [menu]
   [[menu.main]]
     weight = 1
-    identifier = "about"
-    name = "简历"
-    url = "/about/"
+    identifier = "home"
+    name = "首页"
+    url = "/"
   [[menu.main]]
     weight = 2
-    identifier = "research_topics"
+    identifier = "research"
     name = "研究"
     url = "/research_topics/"
   [[menu.main]]
     weight = 3
-    identifier = "courses"
+    identifier = "teaching"
     name = "教学"
     url = "/courses/"
   [[menu.main]]
     weight = 4
-    identifier = "media"
-    name = "媒体"
-    url = "/categories/媒体/"
-
+    identifier = "posts"
+    name = "文章"
+    url = "/posts/"
+  [[menu.main]]
+    weight = 5
+    identifier = "about"
+    name = "简历"
+    url = "/about/"
 
 # Hugo 解析文档的配置
 [markup]

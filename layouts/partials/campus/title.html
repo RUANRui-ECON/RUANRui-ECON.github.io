@@ -1,0 +1,9 @@
+{{- $title := replaceRE `^长摘要[-－—：:]\s*` "" .Title -}}
+{{- if .File -}}
+  {{- if in .File.Dir "于变局中启航新征程" }}{{ $title = "于变局中启航新征程" }}{{ end -}}
+{{- end -}}
+{{- if .IsHome }}{{ $title = "个人学术主页" }}{{ end -}}
+{{- if and (eq .Kind "section") (eq .Section "posts") }}{{ $title = "文章" }}{{ end -}}
+{{- if and (eq .Kind "taxonomy") (eq .Type "research_topics") }}{{ $title = "研究成果" }}{{ end -}}
+{{- if and (eq .Kind "taxonomy") (eq .Type "courses") }}{{ $title = "教学" }}{{ end -}}
+{{- return $title -}}

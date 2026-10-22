@@ -1,0 +1,30 @@
+{{- $posts := where .Site.RegularPages "Type" "posts" -}}
+{{- $featured := sort (where $posts "Params.featured" true) "Params.featuredWeight" "asc" -}}
+{{- $profile := .Site.Params.home.profile -}}
+<section class="hero-background"><div class="wrap"><div>
+  <h1>{{ $profile.title }}</h1><div class="english" lang="en">Rui Ruan</div>
+  <p>{{ $profile.subtitle }}<br>{{ $profile.subtitle2 }}</p>
+</div></div></section>
+<section class="wrap hero">
+  <div class="portrait">{{ with resources.Get "campus/portrait.webp" }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="阮睿" fetchpriority="high">{{ end }}</div>
+  <div class="hero-copy"><p class="intro">研究财政政策与地方政府行为、宏观经济政策沟通与预期管理，关注政策如何通过信息和激励影响微观主体。</p>
+    <div class="actions"><a class="textlink" href="{{ with .Site.GetPage "/research_topics" }}{{ .RelPermalink }}{{ end }}">浏览研究成果</a><a class="textlink" href="{{ with .Site.GetPage "/about" }}{{ .RelPermalink }}{{ end }}">学术简历</a><a class="textlink" href="mailto:{{ .Site.Params.author.email }}">邮件联系</a></div>
+  </div>
+</section>
+<section class="interest-section" aria-label="研究方向"><div class="wrap interest-grid">
+  <div class="interest"><span class="marker"></span><h2>政策沟通与预期管理</h2><p>宏观政策信号、企业感知与经济行为</p></div>
+  <div class="interest"><span class="marker"></span><h2>财政体制与地方政府</h2><p>央地财政关系、地方债务与政府治理</p></div>
+  <div class="interest"><span class="marker"></span><h2>文本数据与实证研究</h2><p>政策文本分析、微观计量与因果推断</p></div>
+</div></section>
+<section class="wrap research-section"><div>
+  <div class="section-head"><h2>代表性研究</h2><a href="{{ with .Site.GetPage "/research_topics" }}{{ .RelPermalink }}{{ end }}">完整研究成果 ↗</a></div>
+  {{ range $featured }}{{ partial "campus/row.html" . }}{{ end }}
+</div><aside class="office"><h2>交流与访问</h2><p>欢迎交流研究与教学问题。</p><p><a href="mailto:{{ .Site.Params.author.email }}">{{ .Site.Params.author.email }}</a></p><p class="office-detail">Office Hour<br>周二 14:00–17:00</p><p class="office-detail">沙河校区学院楼<br>10 号楼 133</p></aside></section>
+<section class="below"><div class="wrap below-grid"><div>
+  <div class="section-head"><h2>教学与方法</h2><a href="{{ with .Site.GetPage "/courses" }}{{ .RelPermalink }}{{ end }}">教学笔记 ↗</a></div>
+  <p class="section-note">微观计量经济学、数据科学实践、高级计量经济学等课程。</p>
+  {{ range first 2 (where $posts "Params.categories" "intersect" (slice "教学笔记")) }}{{ partial "campus/note.html" . }}{{ end }}
+</div><div>
+  <div class="section-head"><h2>近期文章</h2><a href="{{ with .Site.GetPage "/posts" }}{{ .RelPermalink }}{{ end }}">浏览文章 ↗</a></div>
+  {{ range first 3 (where $posts "Params.categories" "intersect" (slice "评论")) }}{{ partial "campus/note.html" . }}{{ end }}
+</div></div></section>
