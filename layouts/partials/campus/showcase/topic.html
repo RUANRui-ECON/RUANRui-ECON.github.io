@@ -1,0 +1,28 @@
+{{- $topics := where .Site.Data.research_showcase.topics "id" .Params.showcasekey -}}
+{{- if ne (len $topics) 1 }}{{ errorf "Unknown research topic: %s" .Params.showcasekey }}{{ end -}}
+{{- $topic := index $topics 0 -}}
+{{- $study := index .Site.Data.research_showcase.studies $topic.story -}}
+{{- $studyPage := .Site.GetPage $study.page -}}
+<div class="wrap detail-heading">
+  <p class="breadcrumb"><a href="{{ .Site.Home.RelPermalink }}">首页</a> / <a href="{{ with .Site.GetPage "/research" }}{{ .RelPermalink }}{{ end }}">研究专题</a></p>
+  <h1>{{ $topic.name }}</h1><p class="lead">{{ $topic.lead }}</p>
+</div>
+<div class="wrap topic-overview"><div>
+  <h2>{{ $topic.question }}</h2><p class="prose">{{ $topic.intro }}</p>
+  <div class="concept-trail" aria-label="本专题关注的关系">{{ range $index, $concept := $topic.chain }}{{ if $index }}<i>→</i>{{ end }}<span>{{ $concept }}</span>{{ end }}</div>
+  <div class="topic-feature"><span class="evidence-tag">从一篇研究开始</span><h3>{{ $study.title }}</h3><p>{{ $study.lead }}</p><a href="{{ $studyPage.RelPermalink }}">阅读研究图解</a></div>
+  <h2>相关论文</h2>
+  {{- range $topic.papers -}}
+    {{- $paper := $.Site.GetPage .ref -}}
+    {{- if not $paper }}{{ errorf "Missing source paper page: %s" .ref }}{{ end -}}
+    <a class="topic-reading" href="{{ $paper.RelPermalink }}"><p class="meta">{{ .journal }}</p><h3>{{ .title }}</h3><p>{{ .description }}</p><span class="read-action">阅读研究介绍</span></a>
+  {{- end -}}
+  <p class="topic-note">专题按研究问题组织论文，部分研究同时涉及多个方向。完整作者信息与发表信息见论文目录。</p>
+</div><aside class="topic-side"><h2>继续探索</h2>
+  {{- range .Site.Data.research_showcase.topics -}}
+    {{- if ne .id $topic.id -}}
+      <a href="{{ with $.Site.GetPage .page }}{{ .RelPermalink }}{{ end }}">{{ .name }}</a>
+    {{- end -}}
+  {{- end -}}
+  <a href="{{ with .Site.GetPage "/research_topics" }}{{ .RelPermalink }}{{ end }}">完整论文目录</a>
+</aside></div>

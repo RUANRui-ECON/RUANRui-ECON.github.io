@@ -77,7 +77,7 @@ hasCJKLanguage = true
     weight = 2
     identifier = "research"
     name = "研究"
-    url = "/research_topics/"
+    url = "/research/"
   [[menu.main]]
     weight = 3
     identifier = "teaching"

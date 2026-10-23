@@ -6,7 +6,8 @@
 
 - 简历、论文目录与工作论文：`content/about/index.md`。研究页从简历自动生成发表论文与工作论文列表。
 - 文章与附件：`content/posts/`。保留现有文件夹和文件名即可保持原网址。
-- 首页代表性研究：文章 front matter 中设置 `featured: true` 与 `featuredWeight`，继续保留原来的 4 篇指定论文。
+- 首页研究展示：三个研究专题与三篇图解，内容集中在 `data/research_showcase.json`；原论文目录继续从简历生成。
+- 专题与图解页面：`content/research/`，使用原生 Hugo 模板。图示在 `layouts/partials/campus/showcase/`，交互和样式在 `assets/campus/showcase.js`、`showcase.css`。
 - 研究主题、课程分类：文章中的 `research_topics`、`courses`、`categories`。
 - 导航与身份信息：`config.toml`；版式与脚本：`layouts/partials/campus/` 和 `assets/campus/`。
 

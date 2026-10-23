@@ -1,0 +1,5 @@
+{{ define "content" }}
+<div class="wrap detail-heading"><h1>研究专题</h1><p class="lead">研究公共政策如何通过信息、预期与激励，影响企业决策和地方政府行为。</p><div class="actions"><a class="textlink" href="{{ with .Site.GetPage "/research_topics" }}{{ .RelPermalink }}{{ end }}">完整论文目录</a></div></div>
+{{ partial "campus/showcase/portals.html" . }}
+{{ partial "campus/showcase/cards.html" . }}
+{{ end }}

@@ -1,0 +1,5 @@
+{{ define "content" }}
+  {{ if eq .Params.showcasetype "topic" }}{{ partial "campus/showcase/topic.html" . }}
+  {{ else if eq .Params.showcasetype "study" }}{{ partial "campus/showcase/study.html" . }}
+  {{ else }}{{ errorf "Unknown research page type in %s" .File.Path }}{{ end }}
+{{ end }}

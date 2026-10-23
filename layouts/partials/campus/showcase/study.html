@@ -1,0 +1,27 @@
+{{- $key := .Params.showcasekey -}}
+{{- $study := index .Site.Data.research_showcase.studies $key -}}
+{{- if not $study }}{{ errorf "Unknown research study: %s" $key }}{{ end -}}
+{{- $topics := where .Site.Data.research_showcase.topics "id" $study.topic_id -}}
+{{- $topic := index $topics 0 -}}
+{{- $topicPage := .Site.GetPage $topic.page -}}
+{{- $sourcePage := .Site.GetPage $study.postRef -}}
+{{- if not $sourcePage }}{{ errorf "Missing source paper page: %s" $study.postRef }}{{ end -}}
+<div class="wrap detail-heading">
+  <p class="breadcrumb"><a href="{{ .Site.Home.RelPermalink }}">首页</a> / <a href="{{ $topicPage.RelPermalink }}">{{ $study.topic }}</a> / 研究图解</p>
+  <p class="meta">{{ $study.journal }}</p><h1>{{ $study.title }}</h1><p class="lead">{{ $study.lead }}</p>
+</div>
+<div class="wrap detail-layout"><article class="detail-main" data-study-key="{{ $key }}">
+  <p class="research-question">{{ $study.question }}</p>
+  <div data-study-interactive>
+    <figure class="research-figure"><p class="figure-pan-hint">可横向滑动查看完整图示</p><div class="figure-scroll" role="region" aria-label="研究图示" tabindex="0">{{ partial (printf "campus/showcase/diagrams/%s.html" $key) . }}</div><figcaption>{{ $study.caption }}</figcaption></figure>
+    <div class="diagram-step-buttons" role="group" aria-label="分步阅读研究图解">{{ range $index, $button := $study.buttons }}<button type="button" data-step="{{ $index }}" aria-pressed="false">{{ $button }}</button>{{ end }}</div>
+    <div class="diagram-explanation" aria-live="polite"><strong data-explanation-title>从图中理解研究，再展开证据</strong><p data-explanation-body>选择上方按钮，分步查看这篇研究的对象、比较思路与解释。</p></div>
+    <script type="application/json" data-step-content>{{ $study.steps | jsonify | safeJS }}</script>
+  </div>
+  <div class="detail-copy"><h2>这篇研究发现了什么？</h2><p>{{ $study.finding }}</p>
+    <details class="explain-details"><summary>研究设计与解释范围</summary><p>{{ $study.design }}</p><p>{{ $study.boundary }}</p></details>
+    <h2>继续阅读</h2><p>本页依据公开研究介绍重绘研究逻辑。完整分析、统计结果及其适用条件，请阅读<a href="{{ $sourcePage.RelPermalink }}">原有研究介绍</a>及其论文来源。</p>
+  </div>
+</article><aside class="paper-aside"><h2>论文信息</h2><p class="paper-title">{{ $study.paper }}</p><p>{{ $study.authors }}</p><p>{{ $study.journal }}</p>
+  <a href="{{ $sourcePage.RelPermalink }}">原有研究介绍</a>{{ with $study.doi }}<a href="{{ . }}">论文 DOI</a>{{ end }}<a href="{{ $topicPage.RelPermalink }}">同一专题的更多研究</a><a href="{{ .Site.Home.RelPermalink }}#visual-studies">返回三篇研究图解</a>
+</aside></div>
