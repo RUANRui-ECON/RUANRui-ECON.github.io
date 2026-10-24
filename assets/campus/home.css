@@ -2,7 +2,8 @@
 .home-page{--muted:#445b50;--accent:#28583f}
 .home-page p,.home-page .nav,.home-page .actions,.home-page .topic-name,
 .home-page .portal-link,.home-page .textlink,.home-page .section-head>a,
-.home-page .note-item,.home-page .copyright{font-weight:600}
+.home-page .note-item,.home-page .copyright{font-weight:400}
+.home-page .nav,.home-page .actions,.home-page .hero .intro{font-weight:500}
 .home-page .wrap{width:min(1320px,calc(100% - 96px))}
 .home-page .brand{font-size:24px}
 .home-page .brand span{font-size:20px}

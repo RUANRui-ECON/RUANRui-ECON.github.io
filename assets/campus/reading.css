@@ -1,18 +1,18 @@
 /* Shared reading scale for the research, teaching, article and CV pages. */
 :root{--muted:#445b50;--accent:#28583f}
-#main :is(h1,h2,h3,h4,h5,h6){font-weight:700}
-.home-page .topic-portal .topic-name{font-weight:700}
-body:not(.home-page){font-size:18px;font-weight:600}
+#main :is(h1,h2,h3,h4,h5,h6){font-weight:600}
+.home-page .topic-portal .topic-name{font-weight:500}
+body:not(.home-page){font-size:18px;font-weight:400}
 body:not(.home-page) .brand{font-size:24px}
 body:not(.home-page) .brand span{font-size:20px}
 body:not(.home-page) .nav{font-size:18px}
 .page-heading p{font-size:18px;max-width:850px}
 .page-heading .english{font-size:20px}
-.prose{font-size:19px;font-weight:600;line-height:1.95}
+.prose{font-size:19px;font-weight:400;line-height:1.95}
 .prose :is(pre,code,.katex){font-weight:400}
 .prose pre{font-size:16px}
 .prose table{font-size:17px;line-height:1.9}
-.prose th{font-weight:700}
+.prose th{font-weight:600}
 .publication{font-size:18px;line-height:1.95}
 .publication .paper-note{font-size:16px}
 .pub-content{max-width:1040px}
@@ -38,7 +38,7 @@ body:not(.home-page) .nav{font-size:18px}
 .detail-heading .lead{font-size:19px}
 .detail-copy{font-size:19px;line-height:1.95}
 .diagram-explanation{font-size:18px}
-.diagram-explanation strong{font-size:19px;font-weight:700}
+.diagram-explanation strong{font-size:19px;font-weight:600}
 .diagram-step-buttons button{font-size:16px}
 .paper-aside,.paper-aside .paper-title{font-size:17px}
 .research-figure figcaption,.evidence-tag{font-size:15px}
