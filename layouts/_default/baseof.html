@@ -2,7 +2,7 @@
 <!doctype html>
 <html lang="{{ .Site.LanguageCode }}">
 <head>{{ partial "campus/head.html" . }}</head>
-<body id="top" data-layout="campus">
+<body id="top" data-layout="campus"{{ if .IsHome }} class="home-page"{{ end }}>
   <a class="skip" href="#main">跳转到正文</a>
   {{ partial "campus/header.html" . }}
   <main id="main">{{ block "content" . }}{{ end }}</main>
