@@ -1,0 +1,83 @@
+/* Shared reading scale for the research, teaching, article and CV pages. */
+:root{--muted:#445b50;--accent:#28583f}
+#main :is(h1,h2,h3,h4,h5,h6){font-weight:700}
+.home-page .topic-portal .topic-name{font-weight:700}
+body:not(.home-page){font-size:18px;font-weight:600}
+body:not(.home-page) .brand{font-size:24px}
+body:not(.home-page) .brand span{font-size:20px}
+body:not(.home-page) .nav{font-size:18px}
+.page-heading p{font-size:18px;max-width:850px}
+.page-heading .english{font-size:20px}
+.prose{font-size:19px;font-weight:600;line-height:1.95}
+.prose :is(pre,code,.katex){font-weight:400}
+.prose pre{font-size:16px}
+.prose table{font-size:17px;line-height:1.9}
+.prose th{font-weight:700}
+.publication{font-size:18px;line-height:1.95}
+.publication .paper-note{font-size:16px}
+.pub-content{max-width:1040px}
+.working p,.section-note,.teaching-note{font-size:18px}
+.paper-summary,.archive-entry .summary{font-size:18px;line-height:1.95}
+.section-description,.topic-portal p,.story-card .story-description{font-size:18px}
+.topic-portal .topic-name,.topic-portal .portal-link,.story-card .textlink{font-size:17px}
+.story-card .meta,.figure-label{font-size:15px}
+.showcase-section .source-note{font-size:16px}
+.archive-entry .summary{max-width:960px}
+.meta,.article-meta,.breadcrumb,.result-count,.source-cover,
+.archive-entry .entry-bottom,.download-link,.reading-footer{font-size:15px}
+.course{font-size:19px}
+.course span,.note-item span{font-size:16px}
+.note-item{font-size:20px}
+.teaching-aside,.office{font-size:17px}
+.topic-links a,.topic-links span,.notes-link{font-size:17px}
+.filter,.search-label,.search-label input{font-size:16px}
+.toc,.toc summary{font-size:16px}
+.section-head>a{font-size:16px}
+.contact{font-size:16px}
+.copyright,.copyright nav,.back-top,.migration-notice{font-size:15px}
+.detail-heading .lead{font-size:19px}
+.detail-copy{font-size:19px;line-height:1.95}
+.diagram-explanation{font-size:18px}
+.diagram-explanation strong{font-size:19px;font-weight:700}
+.diagram-step-buttons button{font-size:16px}
+.paper-aside,.paper-aside .paper-title{font-size:17px}
+.research-figure figcaption,.evidence-tag{font-size:15px}
+.topic-overview .prose{font-size:19px}
+.topic-reading h3{font-size:21px}
+.topic-reading p,.topic-feature p{font-size:18px}
+.topic-reading .read-action,.topic-feature a,.topic-side{font-size:17px}
+.concept-trail span{font-size:17px}
+.topic-note,.source-note,.explain-details{font-size:16px}
+
+@media(max-width:760px){
+  body:not(.home-page){font-size:17px}
+  body:not(.home-page) .nav{font-size:16px}
+  .page-heading p{font-size:17px}
+  .page-heading .english{font-size:18px}
+  .prose,.topic-overview .prose,.detail-copy{font-size:18px}
+  .prose table{font-size:16px}
+  .prose pre{font-size:15px}
+  .publication{font-size:17px}
+  .publication .paper-note{font-size:15px}
+  .working p,.section-note,.teaching-note,.paper-summary,
+  .archive-entry .summary,.teaching-aside,.office{font-size:17px}
+  .meta,.article-meta,.breadcrumb,.result-count,.source-cover,
+  .archive-entry .entry-bottom,.download-link,.reading-footer{font-size:14px}
+  .course,.note-item{font-size:18px}
+  .course span,.note-item span{font-size:15px}
+  .topic-links a,.topic-links span,.notes-link{font-size:16px}
+  .contact{font-size:16px}
+  .copyright,.copyright nav{font-size:14px}
+  .detail-heading .lead,.diagram-explanation{font-size:17px}
+  .paper-aside,.paper-aside .paper-title{font-size:16px}
+  .research-figure figcaption,.evidence-tag{font-size:14px}
+  .topic-reading h3{font-size:20px}
+  .topic-reading p,.topic-feature p{font-size:17px}
+  .topic-reading .read-action,.topic-feature a,.topic-side,
+  .concept-trail span{font-size:16px}
+}
+
+@media print{
+  .prose,.topic-overview .prose,.detail-copy{font-size:11pt;font-weight:400}
+  .prose table{font-size:10pt}
+}
