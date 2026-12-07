@@ -74,6 +74,8 @@ Office Hour: 周二下午14 : 00 - 17 : 00
 
 ### 中文
 
+[20] 孙宇辰,宫梓轩,阮睿,等.货币政策冲击、央行沟通与企业宏观经济感知[J].管理世界,2026,42(11):115-130.
+
 [19] 阮睿,耿纯,王麒植.回归本源与精神自主：“中国财政学自主知识体系构建学术研讨会”会议综述[J].《财政科学》,2026,11(6):35-45.
 
 [18] 阮睿,苗圣爱,孙宇辰.地方政府财政政策沟通信号与城投债信用利差[J]. 《经济管理学刊》,2026,5(01):245-284.
@@ -124,11 +126,11 @@ Office Hour: 周二下午14 : 00 - 17 : 00
 
 ## 工作论文
 
-[1]《货币政策冲击、央行沟通与企业宏观经济感知》,《管理世界》forthcoming（合作者：孙宇辰、宫梓轩、张仁斌）
+[1] Economic Policy Uncertainty, Incentive Effectiveness, and Incentive Intensity: Theory and Evidence, JBFA R&R, with Yuchen Sun, Ji Shen, Ziyi Li.
 
-[2]《内修与外迁——外部经贸冲击中的企业应对分化》,（合作者：王麒植、徐子涵、叶芷）
+[2] Financial Regulatory Centralization and Credit Reallocation: Evidence from China, JBF R&R, with Yuchen Sun, Xueer Zhang.
 
-[3] Economic Policy Uncertainty, Incentive Effectiveness, and Incentive Intensity: Theory and Evidence, JBFA R&R, with Yuchen Sun, Ji Shen, Ziyi Li.
+[3] 《内修与外迁——外部经贸冲击中的企业应对分化》,（合作者：王麒植、徐子涵、叶芷）
 
 
 ## 科学研究
@@ -169,8 +171,9 @@ Office Hour: 周二下午14 : 00 - 17 : 00
 
 | 层级                 | 次数 |
 |:------------------:|:----: |
+| 正国级领导批示       | 1次  |
 | 副国级领导批示       | 1次  |
-| 中共中央办公厅采纳   | 1次  |
+| 中共中央办公厅采纳   | 4次  |
 | 国务院办公厅采纳     | 2次  |
 | 财政部领导批示       | 4次  |
 | 教育部办公厅采纳     | 3次  |

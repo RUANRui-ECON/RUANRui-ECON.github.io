@@ -1,5 +1,6 @@
 {{- $active := "posts" -}}
 {{- if .IsHome }}{{ $active = "home" }}
+{{- else if eq .Params.cv_language "en" }}{{ $active = "english-cv" }}
 {{- else if eq .Type "about" }}{{ $active = "about" }}
 {{- else if or (eq .Type "research") (eq .Type "research_topics") (in (.Params.categories | default slice) "科学研究") }}{{ $active = "research" }}
 {{- else if or (eq .Type "courses") (in (.Params.categories | default slice) "教学笔记") }}{{ $active = "teaching" }}{{ end -}}

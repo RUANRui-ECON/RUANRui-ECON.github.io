@@ -108,7 +108,7 @@ def main():
         if not page.campus:continue  # Hugo may emit redirects as tiny standalone pages.
         if page.h1!=1:errors.append(f'{path.relative_to(root)}: expected one main heading, got {page.h1}')
         if len(page.ids)!=len(set(page.ids)):errors.append(f'{path.relative_to(root)}: duplicate IDs')
-        if set(page.nav)!={'home','research','teaching','posts','about'} or len(page.nav)!=5:
+        if page.nav!=['home','research','teaching','posts','about','english-cv']:
             errors.append(f'{path.relative_to(root)}: incomplete main navigation')
         sources.extend(page.sources)
         for image in page.images:
@@ -134,7 +134,7 @@ def main():
             if url.fragment and target in pages and unquote(url.fragment) not in pages[target].ids:
                 errors.append(f'{path.relative_to(root)}: missing anchor {value}')
     posts=[p for p in (repo/'content/posts').rglob('*.md') if is_published(p)]
-    expected=[p.relative_to(repo/'content').as_posix() for p in posts]+['about/index.md']
+    expected=[p.relative_to(repo/'content').as_posix() for p in posts]+['about/index.md','english-cv/index.md']
     if Counter(sources)!=Counter(expected):errors.append(f'Content pages differ: expected {len(expected)}, got {len(sources)}')
     research=pages.get(root/'research_topics/index.html')
     cv=(repo/'content/about/index.md').read_text(encoding='utf-8-sig')

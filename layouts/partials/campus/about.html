@@ -1,5 +1,18 @@
-<div class="wrap page-heading"><h1>学术简历 <span class="english" lang="en">CV</span></h1><p>阮睿 · 中央财经大学中国财政发展协同创新中心。</p></div>
-<div class="wrap page-content"><div class="article-layout">
+{{- $english := eq .Params.cv_language "en" -}}
+<div class="wrap page-heading">
+  {{ if $english }}
+    <h1 lang="en">Rui Ruan <span class="english">Curriculum Vitae</span></h1>
+  {{ else }}
+    <h1>学术简历 <span class="english" lang="en">CV</span></h1>
+    <p>阮睿 · 中央财经大学中国财政发展协同创新中心。</p>
+  {{ end }}
+  {{ if $english }}
+    {{ with .Site.GetPage "/about" }}<p><a class="textlink" href="{{ .RelPermalink }}" lang="zh-CN">中文简历</a></p>{{ end }}
+  {{ else }}
+    {{ with .Site.GetPage "/english-cv" }}<p><a class="textlink" href="{{ .RelPermalink }}" lang="en">English CV</a></p>{{ end }}
+  {{ end }}
+</div>
+<div class="wrap page-content"{{ if $english }} lang="en"{{ end }}><div class="article-layout">
   <article class="prose" data-source="{{ .File.Path }}">{{ partial "campus/body.html" . }}</article>
   {{ partial "campus/toc.html" . }}
 </div></div>

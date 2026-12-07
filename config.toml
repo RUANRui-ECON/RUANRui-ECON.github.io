@@ -93,6 +93,11 @@ hasCJKLanguage = true
     identifier = "about"
     name = "简历"
     url = "/about/"
+  [[menu.main]]
+    weight = 6
+    identifier = "english-cv"
+    name = "英文简历"
+    url = "/about/en/"
 
 # Hugo 解析文档的配置
 [markup]
