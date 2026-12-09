@@ -108,6 +108,8 @@ Office hours: Tuesdays, 14:00–17:00
 
 ### Publications in English
 
+[5] Lin, Xintong, Rui Ruan, and Yuchen Sun. 2026. “[Firm-level overseas economic policy uncertainty and corporate overseas investment: evidence from China](https://doi.org/10.1080/13504851.2026.2774403).” *Applied Economics Letters*, 1–7. Published online December 9, 2026.
+
 [4] Li, Z., R. Ruan, Y. Sun, and Y. Tang. 2026. “[New Event and Old Antidote: Can Ex-Ante Disclosure Mitigate Regulatory Risk?](https://doi.org/10.1016/j.jcorpfin.2025.102936)” *Journal of Corporate Finance* 98 (03): 102936.
 
 [3] Li, J., H. Nie, R. Ruan, and X. Shen. 2024. “Subjective Perception of Economic Policy Uncertainty and Corporate Social Responsibility: Evidence from China.” *International Review of Financial Analysis*, 103022. **ESI Highly Cited Paper (top 1%).**
@@ -314,4 +316,4 @@ The Chinese Economists Society 2021 Annual Conference (2021, Huazhong University
 
 ### Last Updated
 
-2026-08-27
+2026-12-09

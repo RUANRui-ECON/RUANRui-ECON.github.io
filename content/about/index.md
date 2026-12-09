@@ -116,6 +116,8 @@ Office Hour: 周二下午14 : 00 - 17 : 00
 
 ### 英文
 
+[5] Lin, X., Ruan, R., & Sun, Y. (2026). [Firm-level overseas economic policy uncertainty and corporate overseas investment: evidence from China](https://doi.org/10.1080/13504851.2026.2774403). *Applied Economics Letters*, 1–7. 2026年12月9日在线发表。
+
 [4] Li, Z., Ruan, R., Sun, Y., & Tang, Y. (2026). [New event and old antidote: Can ex-ante disclosure mitigate regulatory risk?](https://doi.org/10.1016/j.jcorpfin.2025.102936), Journal of Corporate Finance, 98(03), 102936.
 
 [3] Li, J., Nie, H., Ruan, R., Shen, X., (2024). Subjective Perception of Economic Policy Uncertainty and Corporate Social Responsibility: Evidence from China.,  lnternational Review of Financial Analysis, 103022. (**ESI前1%高被引**)
@@ -323,4 +325,4 @@ The Chinese Economists Society 2021 Annual Conference（2021，华中科技大�
 第十八届中国青年经济学者论坛（2018，中国人民大学）
 
 ### 更新时间
-2026-08-27
+2026-12-09
