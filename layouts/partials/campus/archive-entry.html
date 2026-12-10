@@ -4,5 +4,5 @@
   <h2><a href="{{ .RelPermalink }}">{{ partial "campus/title.html" . }}</a></h2>
   {{- $summary := .Summary | plainify | replaceRE "2024年3月119日" "2024年3月19日" -}}
   <p class="summary">{{ $summary | truncate 145 }}</p>
-  <div class="entry-bottom"><a href="{{ .RelPermalink }}">{{ i18n (cond .Params.source_brief "read_overview" "read_full") }}</a>{{ with .Params.research_topics }}<span>{{ delimit . (cond (eq $.Lang "en") ", " "、") }}</span>{{ end }}</div>
+  <div class="entry-bottom"><a href="{{ .RelPermalink }}">{{ if .Params.source_brief }}{{ i18n "read_overview" }}{{ else }}{{ i18n "read_full" }}{{ end }}</a>{{ with .Params.research_topics }}<span>{{ delimit . (cond (eq $.Lang "en") ", " "、") }}</span>{{ end }}</div>
 </article>
