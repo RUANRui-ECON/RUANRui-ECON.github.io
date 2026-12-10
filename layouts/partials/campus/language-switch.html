@@ -1,0 +1,15 @@
+{{- $other := index (where .Sites "Language.Lang" "ne" .Lang) 0 -}}
+{{- $target := $other.Home -}}
+{{- with .Translations -}}
+  {{- $target = index . 0 -}}
+{{- else -}}
+  {{- with $other.GetPage (printf "/%s" $.Type) -}}
+    {{- $target = . -}}
+  {{- end -}}
+{{- end -}}
+<a class="language-switch" data-language-switch href="{{ $target.RelPermalink }}" hreflang="{{ $other.LanguageCode }}" lang="{{ $other.LanguageCode }}">
+  <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" focusable="false">
+    <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>
+  </svg>
+  {{ if eq .Lang "en" }}中文{{ else }}English{{ end }}
+</a>

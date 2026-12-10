@@ -1,7 +1,8 @@
 {{- $section := "" -}}
-{{- $parts := split .Page.RawContent (printf "## %s" .Heading) -}}
+{{- $content := replace .Page.RawContent "\r\n" "\n" -}}
+{{- $parts := split (printf "\n%s\n" $content) (printf "\n## %s\n" .Heading) -}}
 {{- if gt (len $parts) 1 -}}
   {{- $section = index $parts 1 -}}
-  {{- with .Next }}{{ $section = index (split $section (printf "## %s" .)) 0 }}{{ end -}}
+  {{- with .Next }}{{ $section = index (split $section (printf "\n## %s\n" .)) 0 }}{{ end -}}
 {{- end -}}
 {{- return $section -}}

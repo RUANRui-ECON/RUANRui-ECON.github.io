@@ -1,4 +1,4 @@
-{{- $english := eq .Params.cv_language "en" -}}
+{{- $english := eq .Lang "en" -}}
 <div class="wrap page-heading">
   {{ if $english }}
     <h1 lang="en">Rui Ruan <span class="english">Curriculum Vitae</span></h1>
@@ -6,10 +6,8 @@
     <h1>学术简历 <span class="english" lang="en">CV</span></h1>
     <p>阮睿 · 中央财经大学中国财政发展协同创新中心。</p>
   {{ end }}
-  {{ if $english }}
-    {{ with .Site.GetPage "/about" }}<p><a class="textlink" href="{{ .RelPermalink }}" lang="zh-CN">中文简历</a></p>{{ end }}
-  {{ else }}
-    {{ with .Site.GetPage "/english-cv" }}<p><a class="textlink" href="{{ .RelPermalink }}" lang="en">English CV</a></p>{{ end }}
+  {{ range .Translations }}
+    <p><a class="textlink" href="{{ .RelPermalink }}" lang="{{ .Site.LanguageCode }}" hreflang="{{ .Site.LanguageCode }}">{{ if eq .Lang "en" }}English CV{{ else }}中文简历{{ end }}</a></p>
   {{ end }}
 </div>
 <div class="wrap page-content"{{ if $english }} lang="en"{{ end }}><div class="article-layout">

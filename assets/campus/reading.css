@@ -49,6 +49,23 @@ body:not(.home-page) .nav{font-size:18px}
 .concept-trail span{font-size:17px}
 .topic-note,.source-note,.explain-details{font-size:16px}
 
+.nav .language-switch{
+  display:inline-flex;
+  align-items:center;
+  gap:.4em;
+  min-height:36px;
+  padding:3px 10px;
+  border:1px solid var(--line);
+  border-radius:4px;
+  color:var(--accent);
+}
+.nav .language-switch:hover{background:var(--soft);border-color:var(--accent)}
+.nav .language-switch svg{flex:none}
+.source-language{margin:0 0 1.35em;padding:.55em .85em;border-left:3px solid var(--line);background:var(--soft);font-size:.9em}
+html[lang="en"]{--serif:Georgia,"Times New Roman",serif}
+html[lang="en"] .hero-background p{max-width:38em}
+html[lang="en"] .article-meta{overflow-wrap:anywhere}
+
 @media(max-width:760px){
   .nav{
     flex-wrap:wrap;

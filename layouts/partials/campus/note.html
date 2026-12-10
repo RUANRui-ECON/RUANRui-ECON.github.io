@@ -1,1 +1,1 @@
-<a class="note-item" href="{{ .RelPermalink }}">{{ partial "campus/title.html" . }}<span>{{ .Date.Format "2006.01.02" }}{{ with .Params.categories }} · {{ delimit . "、" }}{{ end }}</span></a>
+<a class="note-item" href="{{ .RelPermalink }}">{{ partial "campus/title.html" . }}<span>{{ .Date.Format "2006.01.02" }}{{ with .Params.categories }} · {{ delimit . (cond (eq $.Lang "en") ", " "、") }}{{ end }}</span></a>

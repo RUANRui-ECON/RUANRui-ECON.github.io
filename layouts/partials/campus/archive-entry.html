@@ -1,8 +1,8 @@
-{{- $category := "文章" -}}{{- with .Params.categories }}{{ $category = index . 0 }}{{ end -}}
+{{- $category := i18n "writing" -}}{{- with .Params.categories }}{{ $category = index . 0 }}{{ end -}}
 <article class="archive-entry" data-entry data-group="{{ $category }}" data-search="{{ .Title }} {{ .Params.author }} {{ .Params.tags }} {{ .Params.research_topics }} {{ .Params.subtitle }}">
   <p class="meta">{{ .Date.Format "2006.01.02" }} · {{ $category }}{{ with .Params.subtitle }} · {{ . }}{{ end }}</p>
   <h2><a href="{{ .RelPermalink }}">{{ partial "campus/title.html" . }}</a></h2>
   {{- $summary := .Summary | plainify | replaceRE "2024年3月119日" "2024年3月19日" -}}
   <p class="summary">{{ $summary | truncate 145 }}</p>
-  <div class="entry-bottom"><a href="{{ .RelPermalink }}">阅读全文</a>{{ with .Params.research_topics }}<span>{{ delimit . "、" }}</span>{{ end }}</div>
+  <div class="entry-bottom"><a href="{{ .RelPermalink }}">{{ i18n (cond .Params.source_brief "read_overview" "read_full") }}</a>{{ with .Params.research_topics }}<span>{{ delimit . (cond (eq $.Lang "en") ", " "、") }}</span>{{ end }}</div>
 </article>

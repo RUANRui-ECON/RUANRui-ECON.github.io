@@ -1,5 +1,5 @@
 {{- $src := .Destination -}}
 {{- with .Page.Resources.GetMatch .Destination }}{{ $src = .RelPermalink }}{{ end -}}
 {{- if .Title }}<figure>{{ end -}}
-<img src="{{ $src | safeURL }}" alt="{{ .Text | default "文章配图" }}" loading="lazy">
+<img src="{{ $src | safeURL }}" alt="{{ .Text | default (i18n "article_image") }}" loading="lazy">
 {{- if .Title }}<figcaption>{{ .Title }}</figcaption></figure>{{ end -}}

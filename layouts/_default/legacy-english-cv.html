@@ -1,0 +1,12 @@
+{{- $english := index (where .Sites "Language.Lang" "en") 0 -}}
+{{- $target := ($english.GetPage "/about").RelPermalink -}}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Rui Ruan · Curriculum Vitae</title>
+  <link rel="canonical" href="{{ $target }}">
+  <meta http-equiv="refresh" content="0; url={{ $target }}">
+</head>
+<body><a href="{{ $target }}">Rui Ruan · Curriculum Vitae</a></body>
+</html>

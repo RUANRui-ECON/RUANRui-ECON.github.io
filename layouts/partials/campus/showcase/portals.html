@@ -1,15 +1,16 @@
+{{- $showcase := partial "campus/showcase/data.html" . -}}
 <section class="wrap showcase-section" id="research-topics">
-  <h2>研究主题</h2>
-  <p class="section-description">政策怎样被理解，目标怎样被执行，企业又如何作出反应？</p>
+  <h2>{{ i18n "research_themes" }}</h2>
+  <p class="section-description">{{ i18n "theme_intro" }}</p>
   <div class="topic-portals">
-  {{- range .Site.Data.research_showcase.topics -}}
+  {{- range $showcase.topics -}}
     {{- $page := $.Site.GetPage .page -}}
     {{- if not $page }}{{ errorf "Missing research topic page: %s" .page }}{{ end -}}
     <a class="topic-portal" data-showcase-topic="{{ .id }}" href="{{ $page.RelPermalink }}">
       <span class="topic-name">{{ .name }}</span>
       <h3>{{ index .questionLines 0 }}<br>{{ index .questionLines 1 }}</h3>
       <p>{{ .description }}</p>
-      <span class="portal-link">进入专题 · {{ len .papers }}篇相关研究</span>
+      <span class="portal-link">{{ if eq $.Lang "en" }}Explore topic · {{ len .papers }} related papers{{ else }}进入专题 · {{ len .papers }}篇相关研究{{ end }}</span>
     </a>
   {{- end -}}
   </div>

@@ -1,21 +1,22 @@
+{{- $showcase := partial "campus/showcase/data.html" . -}}
 <section class="visual-research">
   <div class="wrap showcase-section" id="visual-studies">
     <div class="section-head"><div>
-      <h2>研究概览</h2>
-      <p class="section-description">用一张图说明研究问题、研究结构和主要发现，再进入论文的完整论证。</p>
-    </div><a href="{{ with .Site.GetPage "/research_topics" }}{{ .RelPermalink }}{{ end }}">查看全部论文</a></div>
+      <h2>{{ i18n "research_overview" }}</h2>
+      <p class="section-description">{{ i18n "overview_intro" }}</p>
+    </div><a href="{{ with .Site.GetPage "/research_topics" }}{{ .RelPermalink }}{{ end }}">{{ i18n "all_papers" }}</a></div>
     <div class="story-grid">
-    {{- range .Site.Data.research_showcase.topics -}}
+    {{- range $showcase.topics -}}
       {{- $key := .story -}}
-      {{- $study := index $.Site.Data.research_showcase.studies $key -}}
+      {{- $study := index $showcase.studies $key -}}
       {{- $page := $.Site.GetPage $study.page -}}
       {{- if not $page }}{{ errorf "Missing research study page: %s" $study.page }}{{ end -}}
       <a class="story-card" data-showcase-study="{{ $key }}" href="{{ $page.RelPermalink }}">
-        <div class="story-visual">{{ partial (printf "campus/showcase/thumbnails/%s.html" $key) . }}<p class="figure-label">研究结构图示</p></div>
-        <div class="story-card-copy"><p class="meta">{{ $study.journal }}</p><h3>{{ $study.title }}</h3><p class="story-description">{{ $study.lead }}</p><span class="textlink">阅读研究图解</span></div>
+        <div class="story-visual">{{ partial (printf "campus/showcase/thumbnails/%s.html" $key) $ }}<p class="figure-label">{{ i18n "study_figure" }}</p></div>
+        <div class="story-card-copy"><p class="meta">{{ $study.journal }}</p><h3>{{ $study.title }}</h3><p class="story-description">{{ $study.lead }}</p><span class="textlink">{{ i18n "read_study" }}</span></div>
       </a>
     {{- end -}}
     </div>
-    <p class="source-note">图示依据公开研究介绍绘制；具体估计结果与统计区间请见论文。</p>
+    <p class="source-note">{{ i18n "figures_note" }}</p>
   </div>
 </section>

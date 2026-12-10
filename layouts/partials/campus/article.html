@@ -1,13 +1,16 @@
 {{- $title := partial "campus/title.html" . -}}
 <div class="wrap page-heading article-heading">
-  <div class="breadcrumb"><a href="{{ .Site.Home.RelPermalink }}">首页</a> / <a href="{{ with .Site.GetPage "/posts" }}{{ .RelPermalink }}{{ end }}">文章</a></div>
+  <div class="breadcrumb"><a href="{{ .Site.Home.RelPermalink }}">{{ i18n "home" }}</a> / <a href="{{ with .Site.GetPage "/posts" }}{{ .RelPermalink }}{{ end }}">{{ i18n "writing" }}</a></div>
   <h1>{{ $title }}</h1>
-  <div class="article-meta"><span>{{ .Params.author | default .Site.Params.author.name }}</span><span>发布于 {{ .Date.Format "2006-01-02" }}</span>{{ with .Params.subtitle }}<span>{{ . }}</span>{{ end }}</div>
+  <div class="article-meta"><span>{{ .Params.author | default .Site.Params.author.name }}</span><span>{{ i18n "published_on" }} {{ .Date.Format "2006-01-02" }}</span>{{ with .Params.subtitle }}<span>{{ . }}</span>{{ end }}</div>
 </div>
 <div class="wrap page-content"><div class="article-layout">
   <article class="prose" data-source="{{ .File.Path }}">
+    {{ if .Params.source_brief }}{{ range .Translations }}
+      <p class="source-language">{{ i18n "source_brief" }} · <a href="{{ .RelPermalink }}" hreflang="{{ .Site.LanguageCode }}">{{ i18n "read_chinese" }}</a></p>
+    {{ end }}{{ end }}
     {{ partial "campus/body.html" . }}
-    <div class="reading-footer"><a href="{{ with .Site.GetPage "/posts" }}{{ .RelPermalink }}{{ end }}">返回文章目录</a><a href="{{ with .Site.GetPage "/research_topics" }}{{ .RelPermalink }}{{ end }}">研究成果</a><a href="#top">返回顶部 ↑</a></div>
+    <div class="reading-footer"><a href="{{ with .Site.GetPage "/posts" }}{{ .RelPermalink }}{{ end }}">{{ i18n "back_archive" }}</a><a href="{{ with .Site.GetPage "/research_topics" }}{{ .RelPermalink }}{{ end }}">{{ i18n "publications" }}</a><a href="#top">{{ i18n "back_top" }}</a></div>
   </article>
   <div class="article-side">
     {{- $cover := "" -}}
@@ -21,7 +24,7 @@
       {{- end -}}
     {{- end -}}
     {{- with $cover -}}
-      <a class="source-cover" href="{{ . }}" target="_blank" rel="noopener"><img src="{{ . }}" alt="{{ $title }}原文配图" loading="lazy"><span>查看原文配图 ↗</span></a>
+      <a class="source-cover" href="{{ . }}" target="_blank" rel="noopener"><img src="{{ . }}" alt="{{ $title }} {{ i18n "source_image" }}" loading="lazy"><span>{{ i18n "view_source_image" }}</span></a>
     {{- end -}}
     {{ partial "campus/toc.html" . }}
   </div>

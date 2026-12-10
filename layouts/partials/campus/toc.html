@@ -1,4 +1,4 @@
 {{- if gt (len (findRE `<li>` .TableOfContents)) 1 -}}
-{{- $label := cond (eq .Params.cv_language "en") "Contents" "本页目录" -}}
+{{- $label := i18n "contents" -}}
 <aside class="toc" aria-label="{{ $label }}"><details open><summary>{{ $label }}</summary>{{ .TableOfContents }}</details></aside>
 {{- end -}}

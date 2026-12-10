@@ -19,7 +19,9 @@ document.querySelectorAll('[data-filter-list]').forEach(list=>{
     for(const section of list.querySelectorAll('[data-entry-section]')){
       section.hidden=!Array.from(section.querySelectorAll('[data-entry]')).some(e=>!e.hidden);
     }
-    if(count)count.textContent=`显示 ${visible} / ${entries.length} 条`;
+    if(count)count.textContent=document.documentElement.lang==='en'
+      ? `Showing ${visible} of ${entries.length}`
+      : `显示 ${visible} / ${entries.length} 条`;
     if(empty)empty.hidden=visible!==0;
   };
   buttons.forEach(button=>button.addEventListener('click',()=>{

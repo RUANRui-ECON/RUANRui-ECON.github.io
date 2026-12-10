@@ -1,0 +1,247 @@
+{
+  "topics": [
+    {
+      "id": "communication",
+      "name": "Policy Communication and Economic Expectations",
+      "question": "How is policy understood, and how does it shape expectations?",
+      "description": "Tracing how analysts and firms understand the macroeconomy, starting with the information governments communicate.",
+      "lead": "Once policy information reaches economic agents, how is it interpreted, and how does it enter their expectations and decisions? These studies connect policy communication, agents' perceptions, and microeconomic behavior.",
+      "chain": [
+        "Policy information",
+        "Agents' perceptions",
+        "Economic expectations",
+        "Microeconomic behavior"
+      ],
+      "story": "communication",
+      "intro": "These studies examine both what policy authorities say and what firms and analysts hear. Different agents may interpret the same macroeconomic environment differently; understanding these differences helps explain policy transmission.",
+      "papers": [
+        {
+          "ref": "/posts/宏观经济政策沟通与预期管理：来自新闻发布会的证据",
+          "title": "Macroeconomic Policy Communication and Expectation Management: Evidence from Press Conferences",
+          "journal": "The Journal of World Economy, 2026, No. 3",
+          "description": "Linking press conference transcripts with analyst reports to examine topic attention, sentiment, and economic expectations."
+        },
+        {
+          "ref": "/posts/宏观经济感知、货币政策与微观企业投融资行为",
+          "title": "Firms' Macroeconomic Perceptions, Monetary Policy, and Corporate Investment and Financing",
+          "journal": "Economic Research Journal, 2021, No. 10",
+          "description": "Distinguishing assessments of past economic conditions from expectations of future developments to study firms' responses to policy."
+        },
+        {
+          "ref": "/posts/经济政策不确定性感知与货币政策有效性",
+          "title": "Perceived Economic Policy Uncertainty and Monetary Policy Effectiveness",
+          "journal": "Economic Theory and Business Management, 2025, No. 8",
+          "description": "Examining how firms' perceptions of policy uncertainty relate to monetary policy transmission."
+        },
+        {
+          "ref": "/posts/财政预算绩效管理改革公告和城投债信用利差",
+          "title": "Budget Performance Management Reform Announcements and Credit Spreads on Local Government Financing Vehicle Bonds",
+          "journal": "Public Finance Research, 2024, No. 12",
+          "description": "Studying the relationship between fiscal reform announcements and expectations in local bond markets."
+        }
+      ],
+      "page": "/research/communication",
+      "questionLines": [
+        "How is policy understood,",
+        "and how does it shape expectations?"
+      ]
+    },
+    {
+      "id": "government",
+      "name": "Fiscal Institutions and Government Behavior",
+      "question": "How do higher-level goals change local government behavior?",
+      "description": "Examining the incentives behind central-local relations, task allocation, and fiscal management.",
+      "lead": "Why does the same goal set by a higher-level government lead to different resource allocations across regions? These studies examine tasks, capabilities, and incentives to understand government behavior and its economic consequences.",
+      "chain": [
+        "Institutions and goals",
+        "Tasks and incentives",
+        "Resource allocation",
+        "Economic consequences"
+      ],
+      "story": "government",
+      "intro": "These studies examine where institutions change governments' objectives, constraints, or margins of action. In vertical relations between governments, task characteristics and regional differences jointly shape the allocation of fiscal resources.",
+      "papers": [
+        {
+          "ref": "/posts/如何行政发包",
+          "title": "How Does Administrative Subcontracting Work? Local Government Science and Technology Spending Driven by Provincial Government Goals",
+          "journal": "Finance & Trade Economics, 2023, No. 11",
+          "description": "Using a multi-task principal-agent framework to describe how provincial governments allocate tasks across heterogeneous prefecture-level cities."
+        },
+        {
+          "ref": "/posts/财政预算绩效管理改革公告和城投债信用利差",
+          "title": "Budget Performance Management Reform Announcements and Credit Spreads on Local Government Financing Vehicle Bonds",
+          "journal": "Public Finance Research, 2024, No. 12",
+          "description": "Examining fiscal management reform announcements and debt financing conditions, with attention to announcement credibility and governance capacity."
+        },
+        {
+          "ref": "/posts/安全与效益可以兼得",
+          "title": "Safety and Economic Performance Can Go Hand in Hand: Evidence from China's Coal Industry",
+          "journal": "The Journal of World Economy, 2025, No. 3",
+          "description": "Studying changes in safety regulation to analyze firms' safety investment, market structure, and economic performance."
+        }
+      ],
+      "page": "/research/government",
+      "questionLines": [
+        "How do higher-level goals",
+        "change local government behavior?"
+      ]
+    },
+    {
+      "id": "uncertainty",
+      "name": "Uncertainty and Firms' Responses",
+      "question": "How do firms respond to policy uncertainty?",
+      "description": "Understanding how investment, disclosure, and organizational differences shape firms' responses.",
+      "lead": "Why do firms perceive and respond to the same policy environment differently? These studies examine subjective measures of uncertainty, information disclosure, firm characteristics, and investment decisions.",
+      "chain": [
+        "Policy environment",
+        "Perceived uncertainty",
+        "Responses",
+        "Firms and markets"
+      ],
+      "story": "disclosure",
+      "intro": "These studies distinguish the macroeconomic environment from firms' own perceptions, and uncertainty about policy direction from information asymmetry about firms' operational exposure. Different information problems call for different corporate responses.",
+      "papers": [
+        {
+          "ref": "/posts/New event and old antidote",
+          "title": "New event and old antidote: Can ex-ante disclosure mitigate regulatory risk?",
+          "journal": "Journal of Corporate Finance, 2026",
+          "description": "Examining how environmental risk information disclosed before a regulatory event relates to market reactions when the event occurs."
+        },
+        {
+          "ref": "/posts/企业不确定性感知、投资决策和金融资产配置",
+          "title": "Firms' Perceived Economic Policy Uncertainty, Investment Decisions, and Financial Asset Allocation",
+          "journal": "The Journal of World Economy, 2020, No. 6",
+          "description": "Constructing measures of perceived uncertainty from corporate annual reports to study investment and financial asset allocation."
+        },
+        {
+          "ref": "/posts/企业数字化转型与经济政策不确定性感知",
+          "title": "Corporate Digital Transformation and Perceived Economic Policy Uncertainty",
+          "journal": "Journal of Financial Research, 2023, No. 2",
+          "description": "Studying the relationship between firms' digital transformation and their perceptions of policy uncertainty."
+        },
+        {
+          "ref": "/posts/State-owned Enterprises in China as Macroeconomic Stabilizers",
+          "title": "State-owned Enterprises in China as Macroeconomic Stabilizers",
+          "journal": "China & World Economy, 2023",
+          "description": "Comparing the behavior of firms under different forms of ownership in an environment of policy uncertainty."
+        }
+      ],
+      "page": "/research/uncertainty",
+      "questionLines": [
+        "How do firms respond",
+        "to policy uncertainty?"
+      ]
+    }
+  ],
+  "studies": {
+    "communication": {
+      "title": "How Does a Press Conference Feed into Market Expectations?",
+      "topic": "Policy Communication and Economic Expectations",
+      "topic_id": "communication",
+      "journal": "The Journal of World Economy, 2026, No. 3",
+      "paper": "Macroeconomic Policy Communication and Expectation Management: Evidence from Press Conferences",
+      "authors": "Rui Ruan, Zhuoran Peng, and Yuchen Sun",
+      "key": "news",
+      "lead": "Placing government communication and analyst reports in a shared topic space to examine how information attracts attention, is interpreted, and enters expectations.",
+      "question": "How do the topics governments emphasize and the sentiment they express appear in analyst reports?",
+      "caption": "Schematic of the research structure. Sample counts come from the existing research summary. Arrows indicate relationships examined in the study; they do not imply that every link has been separately identified as causal.",
+      "steps": [
+        {
+          "title": "Place both sets of texts in a comparable topic space",
+          "body": "The study collects 496 macroeconomy-related press conferences and over 40,000 macroeconomic analyst reports. It uses LDA to identify 30 topics and constructs topic weights and sentiment measures for each set of texts. These numbers describe the sample structure, not effect sizes."
+        },
+        {
+          "title": "Observe information responses around press conferences",
+          "body": "A two-way fixed effects model examines the topics emphasized at press conferences, sentiment within each topic, and subsequent changes in analyst reports. The research summary reports that the responses are concentrated on the conference day and persist for at least 2 days."
+        },
+        {
+          "title": "Examine growth forecasts and firm behavior",
+          "body": "GDP growth forecasts are manually extracted from the reports to analyze forecast levels, forecast errors, and firms' fixed asset investment. Textual sentiment and numerical forecasts measure different aspects of expectations."
+        }
+      ],
+      "finding": "The paper reports corresponding changes in analysts' topic attention and sentiment after press conferences, and further examines GDP growth forecasts and firms' fixed asset investment. What is said, how it is understood, and what firms do can thus be observed separately within the same study.",
+      "design": "The study constructs comparisons using topic and timing information from press conferences and analyst reports, and estimates a two-way fixed effects model. Topic and sentiment construction are measurement steps. A causal interpretation also depends on identification conditions concerning conference timing, content selection, and concurrent economic news.",
+      "boundary": "This diagram shows how the study connects information and behavior. It does not plot regression coefficients that have not been extracted and verified. See the paper for the full sample period, estimating equations, comparisons, and statistical uncertainty.",
+      "page": "/research/press-conferences",
+      "postRef": "/posts/宏观经济政策沟通与预期管理：来自新闻发布会的证据",
+      "buttons": [
+        "What is studied",
+        "Comparison strategy",
+        "Findings and interpretation"
+      ]
+    },
+    "government": {
+      "title": "Why Does the Same Higher-Level Goal Lead to Different Task Allocations?",
+      "topic": "Fiscal Institutions and Government Behavior",
+      "topic_id": "government",
+      "journal": "Finance & Trade Economics, 2023, No. 11",
+      "paper": "How Does Administrative Subcontracting Work? Local Government Science and Technology Spending Driven by Provincial Government Goals",
+      "authors": "Rui Ruan, Rong Sun, Qiunan Gao, and Qizhi Wang",
+      "key": "admin",
+      "lead": "Bringing task characteristics and city capabilities into a principal-agent framework to study how spending composition within a province responds to higher-level goals.",
+      "question": "How should a higher-level government assign different types of tasks to lower-level governments with different capabilities?",
+      "caption": "Schematic of task allocation in the theoretical model. Boxes and lines do not represent actual budget shares. Theoretical predictions and empirical comparisons are discussed separately.",
+      "steps": [
+        {
+          "title": "Distinguish task characteristics",
+          "body": "The multi-task principal-agent framework distinguishes between \"star\" and \"guardian\" tasks. Output from the former depends more heavily on the agent's ability; the latter corresponds to a more even allocation of tasks in the model."
+        },
+        {
+          "title": "Allow ability differences to shape task allocation",
+          "body": "Under the model's assumptions, a provincial government concentrates inputs for \"star\" tasks in high-ability cities and allocates \"guardian\" tasks evenly. The diagram presents theoretical predictions, not a direct record of actual budget allocation."
+        },
+        {
+          "title": "Look for empirical counterparts in spending composition",
+          "body": "The empirical analysis uses the 2015 innovation policy as its research event. It groups cities by the number of nationally designated priority development areas and key development areas within their jurisdictions, and uses DID to examine changes in the share of fiscal expenditure allocated to science and technology."
+        }
+      ],
+      "finding": "The study connects provincial governments' differentiated task allocation with the composition of prefecture-level cities' science and technology spending. The empirical results support the interpretation that higher-level goals and regional differences jointly shape spending allocation.",
+      "design": "The empirical analysis treats the 2015 innovation policy as a signal of greater central government emphasis on scientific and technological innovation. Cities are grouped by the number of nationally designated priority development areas and key development areas. Interpreting these groups requires understanding how the classification corresponds to actual exposure, and assessing group trends and other concurrent changes in light of the policy context.",
+      "boundary": "The number of development areas is the study's grouping criterion; it does not directly reveal the specific tasks assigned to each city by higher-level governments. The theoretical model, group construction, and DID estimates provide different levels of evidence.",
+      "page": "/research/task-allocation",
+      "postRef": "/posts/如何行政发包",
+      "buttons": [
+        "Task types",
+        "Theoretical allocation",
+        "Empirical comparison"
+      ]
+    },
+    "disclosure": {
+      "title": "Can Old Information Still Help When Risk Materializes?",
+      "topic": "Uncertainty and Firms' Responses",
+      "topic_id": "uncertainty",
+      "journal": "Journal of Corporate Finance, 2026",
+      "paper": "New event and old antidote: Can ex-ante disclosure mitigate regulatory risk?",
+      "authors": "Li, Z.; Ruan, R.; Sun, Y.; Tang, Y.",
+      "key": "disclosure",
+      "lead": "Using China's central environmental inspections to connect information disclosed before a risk materializes with market reactions when the regulatory event occurs.",
+      "question": "Can risk information disclosed in advance help investors assess a firm's exposure when a regulatory event occurs?",
+      "caption": "Schematic of the research timeline, not drawn to scale. Prior disclosure, the regulatory event, and market reactions are placed in temporal order. No simulated return curve is plotted.",
+      "steps": [
+        {
+          "title": "Examine what was disclosed before the event",
+          "body": "The study uses firms' environmental risk disclosures made before the regulatory event, examining whether the information is specific, provides incremental content, and is easy to understand. Timing distinguishes prior information from subsequent responses."
+        },
+        {
+          "title": "The regulatory event draws attention to operational exposure",
+          "body": "The setting is China's central environmental inspections in 2016–2017. After the policy event, outside investors may still find it difficult to assess how much a firm is affected and how it responds operationally."
+        },
+        {
+          "title": "Compare market reactions and the information environment",
+          "body": "The paper examines bid-ask spreads, stock returns, and financing costs, and reports that prior risk disclosure can mitigate some adverse market reactions. Information acquisition, comprehension, and firms' governance capabilities are dimensions of further analysis."
+        }
+      ],
+      "finding": "The paper reports that prior environmental risk disclosure is associated with smaller increases in information asymmetry and less negative stock price reactions when regulatory events occur. These effects also relate to incremental information content, readability, and firms' governance capabilities.",
+      "design": "The study combines event timing, firms' prior risk disclosure, and exposure to regulation. Interpreting the results requires examining inspection assignments, firm exposure, pre-existing disclosure choices, and concurrent shocks. The fact that disclosure precedes the event is not sufficient to establish its exogeneity.",
+      "boundary": "The findings apply to a specific regulatory setting and sample. They do not imply that any risk disclosure reduces firm risk, and they do not equate policy uncertainty with information asymmetry about firms' operations.",
+      "page": "/research/risk-disclosure",
+      "postRef": "/posts/New event and old antidote",
+      "buttons": [
+        "Prior information",
+        "The event",
+        "Market reactions"
+      ],
+      "doi": "https://doi.org/10.1016/j.jcorpfin.2025.102936"
+    }
+  }
+}

@@ -1,11 +1,9 @@
 ---
-title: "English CV"
+title: "Curriculum Vitae"
 type: about
-url: /about/en/
 date: 2026-07-31
 draft: false
 summary: "Curriculum vitae of Rui Ruan, Central University of Finance and Economics."
-cv_language: en
 ---
 
 ## Contact Information

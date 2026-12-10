@@ -1,23 +1,23 @@
 {{- $posts := where .Site.RegularPages "Type" "posts" -}}
 {{- $profile := .Site.Params.home.profile -}}
 <section class="hero-background"><div class="wrap"><div>
-  <h1>{{ $profile.title }}</h1><div class="english" lang="en">Rui Ruan</div>
+  <h1>{{ $profile.title }}</h1>{{ if ne .Lang "en" }}<div class="english" lang="en">Rui Ruan</div>{{ end }}
   <p>{{ $profile.subtitle }}<br>{{ $profile.subtitle2 }}</p>
 </div></div></section>
 <section class="wrap hero">
-  <div class="portrait">{{ with resources.Get "campus/portrait.webp" }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="阮睿" fetchpriority="high">{{ end }}</div>
-  <div class="hero-copy"><p class="intro">研究公共政策如何通过信息、预期与激励，影响企业决策和地方政府行为。</p>
-    <div class="actions"><a class="textlink" href="#research-topics">探索研究专题</a><a class="textlink" href="{{ with .Site.GetPage "/research_topics" }}{{ .RelPermalink }}{{ end }}">完整论文目录</a><a class="textlink" href="{{ with .Site.GetPage "/about" }}{{ .RelPermalink }}{{ end }}">学术简历</a></div>
+  <div class="portrait">{{ with resources.Get "campus/portrait.webp" }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ i18n "site_brand" }}" fetchpriority="high">{{ end }}</div>
+  <div class="hero-copy"><p class="intro">{{ i18n "intro" }}</p>
+    <div class="actions"><a class="textlink" href="#research-topics">{{ i18n "explore" }}</a><a class="textlink" href="{{ with .Site.GetPage "/research_topics" }}{{ .RelPermalink }}{{ end }}">{{ i18n "catalog" }}</a><a class="textlink" href="{{ with .Site.GetPage "/about" }}{{ .RelPermalink }}{{ end }}">{{ i18n "cv" }}</a></div>
   </div>
 </section>
 {{ partial "campus/showcase/portals.html" . }}
 {{ partial "campus/showcase/cards.html" . }}
-<div class="wrap reading-bridge"><p>完整发表论文、工作论文与更多研究介绍</p><a href="{{ with .Site.GetPage "/research_topics" }}{{ .RelPermalink }}{{ end }}">浏览研究成果</a></div>
+<div class="wrap reading-bridge"><p>{{ i18n "more_pub" }}</p><a href="{{ with .Site.GetPage "/research_topics" }}{{ .RelPermalink }}{{ end }}">{{ i18n "browse_pub" }}</a></div>
 <section class="below"><div class="wrap below-grid"><div>
-  <div class="section-head"><h2>教学与方法</h2><a href="{{ with .Site.GetPage "/courses" }}{{ .RelPermalink }}{{ end }}">教学笔记 ↗</a></div>
-  <p class="section-note">微观计量经济学、数据科学实践、高级计量经济学等课程。</p>
-  {{ range first 2 (where $posts "Params.categories" "intersect" (slice "教学笔记")) }}{{ partial "campus/note.html" . }}{{ end }}
+  <div class="section-head"><h2>{{ i18n "teaching_methods" }}</h2><a href="{{ with .Site.GetPage "/courses" }}{{ .RelPermalink }}{{ end }}">{{ i18n "teaching_more" }}</a></div>
+  <p class="section-note">{{ i18n "course_summary" }}</p>
+  {{ range first 2 (where $posts "Params.categories" "intersect" (slice (i18n "cat_teaching"))) }}{{ partial "campus/note.html" . }}{{ end }}
 </div><div>
-  <div class="section-head"><h2>近期文章</h2><a href="{{ with .Site.GetPage "/posts" }}{{ .RelPermalink }}{{ end }}">浏览文章 ↗</a></div>
-  {{ range first 3 (where $posts "Params.categories" "intersect" (slice "评论")) }}{{ partial "campus/note.html" . }}{{ end }}
+  <div class="section-head"><h2>{{ i18n "recent" }}</h2><a href="{{ with .Site.GetPage "/posts" }}{{ .RelPermalink }}{{ end }}">{{ i18n "browse_posts" }}</a></div>
+  {{ range first 3 (where $posts "Params.categories" "intersect" (slice (i18n "cat_comment"))) }}{{ partial "campus/note.html" . }}{{ end }}
 </div></div></section>

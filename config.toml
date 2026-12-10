@@ -4,7 +4,29 @@ title = "阮睿的个人主页"
 languageCode = "zh-CN"
 languageName = "简体中文"
 defaultContentLanguage = "zh-cn"
+defaultContentLanguageInSubdir = false
 hasCJKLanguage = true
+
+[languages.zh-cn]
+  weight = 1
+  languageCode = "zh-CN"
+  languageName = "简体中文"
+
+[languages.en]
+  weight = 2
+  languageCode = "en"
+  languageName = "English"
+  title = "Rui Ruan"
+  hasCJKLanguage = false
+
+  [languages.en.params]
+    description = "Rui Ruan, tenured associate professor at the Central University of Finance and Economics. Research on fiscal policy, policy communication, and government and firm behavior."
+    [languages.en.params.author]
+      name = "Rui Ruan"
+    [languages.en.params.home.profile]
+      title = "Rui Ruan"
+      subtitle = "Tenured Associate Professor · Doctoral Supervisor"
+      subtitle2 = "Center for China Fiscal Development, Central University of Finance and Economics"
 
 [cascade]
   type = "about"
@@ -67,37 +89,59 @@ hasCJKLanguage = true
     inlineRightDelimiter = "$"
 
 # 菜单配置
-[menu]
-  [[menu.main]]
+[languages.zh-cn.menu]
+  [[languages.zh-cn.menu.main]]
     weight = 1
     identifier = "home"
     name = "首页"
-    url = "/"
-  [[menu.main]]
+    pageRef = "/"
+  [[languages.zh-cn.menu.main]]
     weight = 2
     identifier = "research"
     name = "研究"
-    url = "/research/"
-  [[menu.main]]
+    pageRef = "/research/"
+  [[languages.zh-cn.menu.main]]
     weight = 3
     identifier = "teaching"
     name = "教学"
-    url = "/courses/"
-  [[menu.main]]
+    pageRef = "/courses/"
+  [[languages.zh-cn.menu.main]]
     weight = 4
     identifier = "posts"
     name = "文章"
-    url = "/posts/"
-  [[menu.main]]
+    pageRef = "/posts/"
+  [[languages.zh-cn.menu.main]]
     weight = 5
     identifier = "about"
     name = "简历"
-    url = "/about/"
-  [[menu.main]]
-    weight = 6
-    identifier = "english-cv"
-    name = "英文简历"
-    url = "/about/en/"
+    pageRef = "/about/"
+
+[languages.en.menu]
+  [[languages.en.menu.main]]
+    weight = 1
+    identifier = "home"
+    name = "Home"
+    pageRef = "/"
+  [[languages.en.menu.main]]
+    weight = 2
+    identifier = "research"
+    name = "Research"
+    pageRef = "/research/"
+  [[languages.en.menu.main]]
+    weight = 3
+    identifier = "teaching"
+    name = "Teaching"
+    pageRef = "/courses/"
+  [[languages.en.menu.main]]
+    weight = 4
+    identifier = "posts"
+    name = "Writing"
+    pageRef = "/posts/"
+  [[languages.en.menu.main]]
+    weight = 5
+    identifier = "about"
+    name = "CV"
+    pageRef = "/about/"
 
 # Hugo 解析文档的配置
 [markup]
