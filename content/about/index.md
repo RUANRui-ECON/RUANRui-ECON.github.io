@@ -118,19 +118,19 @@ Office Hour: 周二下午14 : 00 - 17 : 00
 
 [5] Lin, X., Ruan, R., & Sun, Y. (2026). [Firm-level overseas economic policy uncertainty and corporate overseas investment: evidence from China](https://doi.org/10.1080/13504851.2026.2774403). *Applied Economics Letters*, 1–7. 2026年12月9日在线发表。
 
-[4] Li, Z., Ruan, R., Sun, Y., & Tang, Y. (2026). [New event and old antidote: Can ex-ante disclosure mitigate regulatory risk?](https://doi.org/10.1016/j.jcorpfin.2025.102936), Journal of Corporate Finance, 98(03), 102936.
+[4] Li, Z., Ruan, R., Sun, Y., & Tang, Y. (2026). [New event and old antidote: Can ex-ante disclosure mitigate regulatory risk?](https://doi.org/10.1016/j.jcorpfin.2025.102936), *Journal of Corporate Finance*, 98(03), 102936.
 
-[3] Li, J., Nie, H., Ruan, R., Shen, X., (2024). Subjective Perception of Economic Policy Uncertainty and Corporate Social Responsibility: Evidence from China.,  lnternational Review of Financial Analysis, 103022. (**ESI前1%高被引**)
+[3] Li, J., Nie, H., Ruan, R., Shen, X., (2024). Subjective Perception of Economic Policy Uncertainty and Corporate Social Responsibility: Evidence from China.,  *International Review of Financial Analysis*, 103022. (**ESI前1%高被引**)
 
-[2] Fang, M., Ruan, R. (2023). [State-owned Enterprises in China as Macroeconomic Stabilizers: Their Special Function in Times of Economic Policy Uncertainty](http://dx.doi.org/10.1111/cwe.12503). China & World Economy, 31(5), 87-115. ([中国与世界经济英文刊公众号《中国国有企业的“宏观经济稳定器”作用》](https://mp.weixin.qq.com/s/8R9rOPKH2gLHiRzOFpyK2Q))
+[2] Fang, M., Ruan, R. (2023). [State-owned Enterprises in China as Macroeconomic Stabilizers: Their Special Function in Times of Economic Policy Uncertainty](http://dx.doi.org/10.1111/cwe.12503). *China & World Economy*, 31(5), 87-115. ([中国与世界经济英文刊公众号《中国国有企业的“宏观经济稳定器”作用》](https://mp.weixin.qq.com/s/8R9rOPKH2gLHiRzOFpyK2Q))
 
-[1] Zhou, H., Zhang, X., & Ruan, R. (2023). Firm's perception of economic policy uncertainty and corporate innovation efficiency. Journal of Innovation & Knowledge, 8(3), 100371.
+[1] Zhou, H., Zhang, X., & Ruan, R. (2023). Firm's perception of economic policy uncertainty and corporate innovation efficiency. *Journal of Innovation & Knowledge*, 8(3), 100371.
 
 ## 工作论文
 
-[1] Economic Policy Uncertainty, Incentive Effectiveness, and Incentive Intensity: Theory and Evidence, JBFA R&R, with Yuchen Sun, Ji Shen, Ziyi Li.
+[1] Economic Policy Uncertainty, Incentive Effectiveness, and Incentive Intensity: Theory and Evidence, *JBFA* R&R, with Yuchen Sun, Ji Shen, Ziyi Li.
 
-[2] Financial Regulatory Centralization and Credit Reallocation: Evidence from China, JBF R&R, with Yuchen Sun, Xueer Zhang.
+[2] Financial Regulatory Centralization and Credit Reallocation: Evidence from China, *JBF* R&R, with Yuchen Sun, Xueer Zhang.
 
 [3] 《内修与外迁——外部经贸冲击中的企业应对分化》,（合作者：王麒植、徐子涵、叶芷）
 
@@ -242,7 +242,7 @@ Office Hour: 周二下午14 : 00 - 17 : 00
 
 ### 期刊论文评审
 
-《经济学（季刊）》《世界经济》《金融研究》《财贸经济》《经济理论与经济管理》《财政研究》《当代财经》《金融监管研究》、Journal of Economic Surveys、International Review of Economics and Finance、International Review of Financial Analysis匿名审稿专家。
+《经济学（季刊）》《世界经济》《金融研究》《财贸经济》《经济理论与经济管理》《财政研究》《当代财经》《金融监管研究》、*Journal of Economic Surveys*、*International Review of Economics and Finance*、*International Review of Financial Analysis*匿名审稿专家。
 
 《财贸研究》青年编委
 
