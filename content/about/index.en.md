@@ -228,6 +228,10 @@ Top 10 Chinese-Language Papers in International Finance, 2021.
 
 ## Professional Service
 
+### Professional Membership
+
+Member, China Public Finance Society
+
 ### Journal Refereeing
 
 Anonymous referee for *China Economic Quarterly*, *The Journal of World Economy*, *Journal of Financial Research*, *Finance & Trade Economics*, *Economic Theory and Business Management*, *Public Finance Research*, *Contemporary Finance & Economics*, *Financial Regulation Research*, *Journal of Economic Surveys*, *International Review of Economics and Finance*, and *International Review of Financial Analysis*.
