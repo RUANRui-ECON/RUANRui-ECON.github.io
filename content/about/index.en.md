@@ -64,7 +64,7 @@ Office hours: Tuesdays, 14:00–17:00
 
 ### Publications in Chinese
 
-[20] Sun, Yuchen, Zixuan Gong, Rui Ruan, and Renbin Zhang. 2026. “[Monetary Policy Shocks, Central Bank Communication and Firms’ Macroeconomic Perceptions](https://www.soe.sdu.edu.cn/info/1068/2225.htm).” *Management World* 42 (11): 115–130.
+[20] Sun, Yuchen, Zixuan Gong, Rui Ruan, and Renbin Zhang. 2026. “[Monetary Policy Shocks, Central Bank Communication, and Firms’ Macroeconomic Perceptions](https://doi.org/10.19744/j.cnki.11-1235/f.2026.0156).” *Management World* 42 (11): 115–130.
 
 [19] Ruan, Rui, Chun Geng, and Qizhi Wang. 2026. “Returning to First Principles and Advancing Intellectual Autonomy: A Review of the Symposium on Building an Independent Body of Knowledge in Chinese Public Finance.” *Fiscal Science* 11 (6): 35–45.
 

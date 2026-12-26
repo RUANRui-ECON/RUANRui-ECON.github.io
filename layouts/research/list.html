@@ -1,5 +1,19 @@
 {{ define "content" }}
 <div class="wrap detail-heading"><h1>{{ i18n "research_topics" }}</h1><p class="lead">{{ i18n "intro" }}</p><div class="actions"><a class="textlink" href="{{ with .Site.GetPage "/research_topics" }}{{ .RelPermalink }}{{ end }}">{{ i18n "catalog" }}</a></div></div>
+{{- $recent := slice -}}
+{{- range (partial "campus/showcase/data.html" .).topics -}}
+  {{- range .papers }}{{ if .recent }}{{ $recent = $recent | append . }}{{ end }}{{ end -}}
+{{- end -}}
+{{ with $recent }}
+<section class="wrap showcase-section recent-papers" id="recent-publications">
+  <h2>{{ i18n "recent_papers" }}</h2>
+  <div class="recent-grid">
+    {{ range sort . "recent" }}
+      {{ partial "campus/showcase/reading.html" (dict "entry" . "site" $.Site) }}
+    {{ end }}
+  </div>
+</section>
+{{ end }}
 {{ partial "campus/showcase/portals.html" . }}
 {{ partial "campus/showcase/cards.html" . }}
 {{ end }}

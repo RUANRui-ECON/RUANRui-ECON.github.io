@@ -1,0 +1,75 @@
+{{- $p := .Params.paper -}}
+<article class="paper-page"{{ with .Params.showcasekey }} data-study-key="{{ . }}"{{ end }}>
+  {{ partial "campus/showcase/paper-icons.html" . }}
+  <section id="overview">
+    <div class="width paper-lead">
+      <div class="kicker journal">{{ if $p.article }}{{ $p.journal }}{{ else }}《{{ $p.journal }}》{{ end }}<i></i>{{ $p.year }} 年{{ with $p.issue }}第 {{ . }} 期{{ end }}</div>
+      <h1>{{ .Title }}</h1>
+      <div class="authors">{{ range $i, $name := $p.authors }}<span>{{ if $i }}<b>·</b>{{ end }}{{ $name }}</span>{{ end }}</div>
+      <p>{{ .Description }}</p>
+      {{ partial "campus/showcase/paper-actions.html" . }}
+    </div>
+    {{ with .Params.facts }}
+    <div class="band"><dl class="width facts">
+      {{ range . }}<div>
+        {{ with .icon }}<svg aria-hidden="true"><use href="#paper-{{ . }}"/></svg>{{ end }}
+        <dt>{{ .label }}</dt><dd{{ if gt (len (string .value)) 8 }} class="dates"{{ end }}>{{ .value }}{{ with .unit }}<small>{{ . }}</small>{{ end }}</dd>
+      </div>{{ end }}
+    </dl></div>
+    {{ end }}
+  </section>
+  <nav class="paper-nav" aria-label="页内导航">
+    <a href="#overview">研究概览</a>{{ with .Params.findings }}<a href="#findings">主要发现</a>{{ end }}{{ if or .Params.method .Content }}<a href="#method">研究方法</a>{{ end }}<a href="#paper">论文与引用</a>
+  </nav>
+  {{ with .Params.findings }}
+  <section class="width part" id="findings">
+    <div class="kicker">主要发现</div>
+    {{ range $i, $item := . }}
+      {{ if .chart }}
+        {{ if not $i }}<h2>{{ .title }}</h2>{{ end }}
+        <div class="split{{ if $i }} second{{ end }}">
+          <div class="paper-copy">{{ if $i }}<h2>{{ .title }}</h2>{{ end }}{{ $.RenderString (dict "display" "block") .text }}</div>
+          {{ partial "campus/showcase/paper-chart.html" .chart }}
+        </div>
+      {{ else }}
+        <aside>{{ with .label }}<div class="kicker">{{ . }}</div>{{ end }}<h2>{{ .title }}</h2>{{ $.RenderString (dict "display" "block") .text }}</aside>
+      {{ end }}
+    {{ end }}
+  </section>
+  {{ end }}
+  {{ if or .Params.method .Content }}
+  <section id="method"><div class="width part">
+    <div class="kicker">研究方法</div>
+    {{ with .Params.method.title }}<h2>{{ . }}</h2>{{ end }}
+    <div{{ if .Params.method.example }} class="split"{{ end }}>
+      {{ with .Params.method.example }}
+        <div class="passage">
+          <div class="by">{{ .by }}</div>
+          <blockquote>{{ .quote | markdownify }}</blockquote>
+          <div class="legend">{{ range .legend }}<span>{{ . }}</span>{{ end }}</div>
+          {{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .source }}</a>{{ end }}
+        </div>
+      {{ end }}
+      <div class="paper-copy">{{ .Content }}</div>
+    </div>
+    <div class="qa">
+      {{ range .Params.method.questions }}<details><summary>{{ .question }}</summary><p>{{ .answer }}</p></details>{{ end }}
+      {{ with .Params.showcasekey }}<details><summary>研究设计示意图</summary>{{ partial "campus/showcase/diagram.html" $ }}</details>{{ end }}
+    </div>
+  </div></section>
+  {{ end }}
+  <section class="width part" id="paper">
+    {{ with .Params.implication }}<div class="implication"><div class="kicker">政策启示</div><h2>{{ .title }}</h2><p class="paper-meta">{{ .text }}</p></div>{{ end }}
+    <div class="kicker">论文与引用</div>
+    <h2>{{ $p.title }}</h2>
+    <p class="paper-meta">{{ if $p.article }}{{ delimit $p.bibauthors ", " }}<br><i>{{ $p.journal }}</i> {{ $p.volume }} ({{ $p.year }}), {{ $p.article }}{{ else }}{{ delimit $p.authors "、" }}　《{{ $p.journal }}》{{ $p.year }} 年第 {{ $p.volume }} 卷第 {{ $p.issue }} 期，第 {{ replace $p.pages "-" "–" }} 页{{ end }}</p>
+    {{ partial "campus/showcase/paper-actions.html" . }}
+    <div class="sources">
+      {{ with $p.summary }}{{ with $.Site.GetPage . }}<a href="{{ .RelPermalink }}">{{ i18n "read_paper" }}</a>{{ else }}{{ errorf "长摘要路径不存在：%s" . }}{{ end }}{{ end }}
+      {{ with $p.topic }}{{ with $.Site.GetPage . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}
+      {{ with $p.commentary }}<a href="{{ . }}" target="_blank" rel="noopener">中央财经大学研究解读</a>{{ end }}
+      {{ with .Site.GetPage "/research_topics" }}<a href="{{ .RelPermalink }}">{{ i18n "all_papers" }}</a>{{ end }}
+    </div>
+    {{ partial "campus/showcase/citation.html" . }}
+  </section>
+</article>

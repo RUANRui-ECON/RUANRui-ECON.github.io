@@ -16,6 +16,14 @@
       "intro": "These studies examine both what policy authorities say and what firms and analysts hear. Different agents may interpret the same macroeconomic environment differently; understanding these differences helps explain policy transmission.",
       "papers": [
         {
+          "ref": "/research/monetary-policy",
+          "recent": 2,
+          "title": "Monetary Policy Shocks, Central Bank Communication, and Firms’ Macroeconomic Perceptions",
+          "journal": "Management World, 2026, 42(11)",
+          "authors": "Yuchen Sun, Zixuan Gong, Rui Ruan, and Renbin Zhang",
+          "description": "Firms sound more pessimistic after unexpected monetary easing. The decline is smaller when the central bank expresses more confidence in the economy in its public remarks."
+        },
+        {
           "ref": "/posts/宏观经济政策沟通与预期管理：来自新闻发布会的证据",
           "title": "Macroeconomic Policy Communication and Expectation Management: Evidence from Press Conferences",
           "journal": "The Journal of World Economy, 2026, No. 3",
@@ -102,6 +110,14 @@
       "intro": "These studies distinguish the macroeconomic environment from firms' own perceptions, and uncertainty about policy direction from information asymmetry about firms' operational exposure. Different information problems call for different corporate responses.",
       "papers": [
         {
+          "url": "https://doi.org/10.1080/13504851.2026.2774403",
+          "recent": 1,
+          "title": "Firm-level overseas economic policy uncertainty and corporate overseas investment: evidence from China",
+          "journal": "Applied Economics Letters, 2026",
+          "authors": "Xintong Lin, Rui Ruan, and Yuchen Sun",
+          "description": "Among firms reporting positive overseas investment, a one-standard-deviation increase in perceived overseas policy uncertainty is associated with 4.48% less overseas investment that year."
+        },
+        {
           "ref": "/posts/New event and old antidote",
           "title": "New event and old antidote: Can ex-ante disclosure mitigate regulatory risk?",
           "journal": "Journal of Corporate Finance, 2026",
@@ -134,6 +150,38 @@
     }
   ],
   "studies": {
+    "monetary": {
+      "page": "/research/monetary-policy",
+      "catalog": "cn20",
+      "topic_id": "communication",
+      "topic": "Policy Communication and Economic Expectations",
+      "title": "Why Can Unexpected Monetary Easing Make Firms More Pessimistic?",
+      "journal": "Management World, 2026, 42(11), 115–130",
+      "paper": "Monetary Policy Shocks, Central Bank Communication, and Firms’ Macroeconomic Perceptions",
+      "authors": "Yuchen Sun, Zixuan Gong, Rui Ruan, and Renbin Zhang",
+      "doi": "https://doi.org/10.19744/j.cnki.11-1235/f.2026.0156",
+      "lead": "A surprise rate cut makes borrowing cheaper. It may also tell firms that the central bank sees weaker demand ahead.",
+      "question": "Which signal comes through in the way managers describe the economy?",
+      "caption": "The first two columns show the sign restrictions. The last shows the estimated change in the perception index for a one-standard-deviation shock of each type.",
+      "buttons": ["Announcements", "Decomposition", "Firm reports"],
+      "steps": [
+        {
+          "title": "Interest rates and stock prices around announcements",
+          "body": "We track changes in three-month Shibor and the CSI 300 from the announcement day to the following day."
+        },
+        {
+          "title": "One announcement can carry two signals",
+          "body": "The model assumes that pure easing lowers rates and raises stock prices. An adverse information shock lowers both. The model allows both shocks to occur together."
+        },
+        {
+          "title": "Managers’ assessments of the economy",
+          "body": "We aggregate each shock over the months covered by an annual or interim report and measure sentiment in passages about the macroeconomy."
+        }
+      ],
+      "finding": "Managers tend to sound more pessimistic after unexpected easing. A one-standard-deviation pure easing shock raises the perception index by 0.132, while an adverse information shock of one standard deviation lowers it by 0.322. The negative response is smaller when the central bank voices a more positive economic assessment or signals a looser policy stance. We find no such attenuation for its quarterly written reports.",
+      "design": "We use a sign-restricted Bayesian structural VAR to separate the two shocks. Our firm-level regressions cover 56,252 firm-report observations from 2007 to 2022, with firm fixed effects and standard errors clustered by firm.",
+      "boundary": "The decomposition depends on the sign restrictions. Oral statements and quarterly reports also differ in timing and content, so their coefficients do not isolate the effect of the communication medium alone."
+    },
     "communication": {
       "title": "How Does a Press Conference Feed into Market Expectations?",
       "topic": "Policy Communication and Economic Expectations",

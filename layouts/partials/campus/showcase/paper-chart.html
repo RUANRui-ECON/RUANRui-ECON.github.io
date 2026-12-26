@@ -1,0 +1,38 @@
+{{- $chart := . -}}
+{{- $columns := eq .type "columns" -}}
+<figure class="plot" data-plot>
+  {{ if gt (len .series) 1 }}
+    <div class="switch" role="group" aria-label="选择指标" hidden>
+      {{ range $i, $series := .series }}<button type="button" aria-pressed="{{ eq $i 0 }}">{{ .label }}</button>{{ end }}
+    </div>
+  {{ end }}
+  <div aria-live="polite" aria-atomic="true">
+  {{ range $series := .series }}
+    <div data-series>
+      <h3>{{ .title }}</h3>
+      {{ with .unit }}<p class="units">{{ . }}</p>{{ end }}
+      {{ if ne (len .values) (len $chart.labels) }}{{ errorf "图表标签与数值个数不一致：%s" .title }}{{ end }}
+      <div class="{{ if $columns }}errorChart{{ else }}bars{{ if $chart.signed }} signed{{ end }}{{ end }}">
+        {{ range $i, $value := .values }}
+          {{ $ratio := div (float $value) (float $series.scale) }}
+          {{ if or (gt (math.Abs $ratio) 1) (and (lt $ratio 0) (or $columns (not $chart.signed))) }}{{ errorf "图表数值超出范围：%s" $series.title }}{{ end }}
+          {{ if $columns }}
+            <div class="column"><strong>{{ $value }}</strong><i style="height:{{ mul $ratio 140 }}px"></i><span>{{ index $chart.labels $i }}</span></div>
+          {{ else }}
+            {{ $width := mul (math.Abs $ratio) 100 }}{{ if $chart.signed }}{{ $width = div $width 2 }}{{ end }}
+            <div class="row{{ if in ($series.muted | default slice) $i }} muted{{ end }}">
+              <span>{{ index $chart.labels $i }}</span>
+              <div class="track"><div{{ if lt $ratio 0 }} class="negative"{{ end }} style="width:{{ $width }}%"></div></div>
+              <strong>{{ replace $value "-" "−" }}</strong>
+            </div>
+          {{ end }}
+        {{ end }}
+      </div>
+      {{ with .note }}<p class="explain">{{ . }}</p>{{ end }}
+      {{ with .se }}<p class="units">标准误依次为 {{ delimit . "、" }}。</p>{{ end }}
+    </div>
+  {{ end }}
+  </div>
+  <figcaption>{{ .source }}</figcaption>
+  {{ with .stats }}<details><summary>查看估计说明</summary><p>{{ . }}</p></details>{{ end }}
+</figure>

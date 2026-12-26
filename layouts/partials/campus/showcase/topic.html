@@ -11,12 +11,10 @@
 <div class="wrap topic-overview"><div>
   <h2>{{ $topic.question }}</h2><p class="prose">{{ $topic.intro }}</p>
   <div class="concept-trail" aria-label="{{ i18n "concepts" }}">{{ range $index, $concept := $topic.chain }}{{ if $index }}<i>→</i>{{ end }}<span>{{ $concept }}</span>{{ end }}</div>
-  <div class="topic-feature"><span class="evidence-tag">{{ i18n "begin_study" }}</span><h3>{{ $study.title }}</h3><p>{{ $study.lead }}</p><a href="{{ $studyPage.RelPermalink }}">{{ i18n "read_study" }}</a></div>
+  <div class="topic-feature"><span class="evidence-tag">{{ i18n "begin_study" }}</span><h3>{{ if $studyPage.Params.paper }}{{ $studyPage.Title }}{{ else }}{{ $study.title }}{{ end }}</h3><p>{{ if $studyPage.Params.paper }}{{ $studyPage.Description }}{{ else }}{{ $study.lead }}{{ end }}</p><a href="{{ $studyPage.RelPermalink }}">{{ i18n "read_study" }}</a></div>
   <h2>{{ i18n "related_papers" }}</h2>
   {{- range $topic.papers -}}
-    {{- $paper := $.Site.GetPage .ref -}}
-    {{- if not $paper }}{{ errorf "Missing source paper page: %s" .ref }}{{ end -}}
-    <a class="topic-reading" href="{{ $paper.RelPermalink }}"><p class="meta">{{ .journal }}</p><h3>{{ .title }}</h3><p>{{ .description }}</p><span class="read-action">{{ i18n "read_summary" }}</span></a>
+    {{ partial "campus/showcase/reading.html" (dict "entry" . "site" $.Site) }}
   {{- end -}}
   <p class="topic-note">{{ i18n "topic_note" }}</p>
 </div><aside class="topic-side"><h2>{{ i18n "more_topics" }}</h2>

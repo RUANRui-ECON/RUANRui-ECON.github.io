@@ -1,0 +1,17 @@
+{{- /* Index by long-summary URL or by the CV entry when no summary exists. */ -}}
+{{- $links := newScratch -}}
+{{- $showcase := partial "campus/showcase/data.html" . -}}
+{{- range where .Site.RegularPages "Section" "research" -}}
+  {{- $page := . -}}
+  {{- $ref := "" -}}
+  {{- if .Params.paper -}}
+    {{- $ref = .Params.paper.summary -}}
+    {{- with .Params.paper.catalog }}{{ $links.Set . $page.RelPermalink }}{{ end -}}
+  {{- else if eq .Params.showcasetype "study" -}}
+    {{- $study := index $showcase.studies .Params.showcasekey -}}
+    {{- $ref = $study.postRef -}}
+    {{- with $study.catalog }}{{ $links.Set . $page.RelPermalink }}{{ end -}}
+  {{- end -}}
+  {{- with $ref }}{{ with $.Site.GetPage . }}{{ $links.Set .RelPermalink $page.RelPermalink }}{{ end }}{{ end -}}
+{{- end -}}
+{{- return $links.Values -}}

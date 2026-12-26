@@ -15,6 +15,7 @@ body:not(.home-page) .nav{font-size:18px}
 .prose th{font-weight:600}
 .publication{font-size:18px;line-height:1.95}
 .publication .paper-note{font-size:16px}
+.publication .paper-note + .paper-note{margin-inline-start:1.25em}
 .pub-content{max-width:1040px}
 .working p,.section-note,.teaching-note{font-size:18px}
 .paper-summary,.archive-entry .summary{font-size:18px;line-height:1.95}
@@ -46,6 +47,15 @@ body:not(.home-page) .nav{font-size:18px}
 .topic-reading h3{font-size:21px}
 .topic-reading p,.topic-feature p{font-size:18px}
 .topic-reading .read-action,.topic-feature a,.topic-side{font-size:17px}
+.topic-reading .meta,.topic-reading .reading-authors{font-size:16px}
+.topic-reading .meta{margin:0 0 6px;color:var(--accent)}
+.topic-reading:is(:hover,:focus-visible) h3{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.recent-papers{padding:12px 0 0}
+.recent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:42px;margin-top:18px}
+.recent-grid .topic-reading{display:flex;flex-direction:column;border-top:2px solid var(--accent)}
+.recent-grid h3{font-family:var(--serif);line-height:1.55;text-wrap:pretty}
+.recent-grid .read-action{margin-top:auto;padding-top:16px}
+@media(max-width:760px){.recent-grid{grid-template-columns:1fr}}
 .concept-trail span{font-size:17px}
 .topic-note,.source-note,.explain-details{font-size:16px}
 

@@ -1,0 +1,26 @@
+{{- $en := eq .Lang "en" -}}
+<svg viewBox="0 0 720 296" text-anchor="middle" role="img" aria-label="{{ cond $en "When rates fall, pure easing raises stock prices and the perception index, while adverse news lowers both." "利率下行时，纯净政策冲击使股价上涨，企业感知指数上升；负面信息冲击使股价和感知指数均下降。" }}">
+  <path class="svg-line" d="M182 161 H209 V91 H237 M209 161 V231 H237 M479 91 H518 M479 231 H518"/>
+  <g class="diagram-focus" data-figure-step="0">
+    <text class="svg-small" x="95" y="21">{{ cond $en "Announcement" "央行公告" }}</text>
+    <rect class="svg-panel" x="8" y="109" width="174" height="104" rx="4"/>
+    <text class="svg-main" x="95" y="154">{{ cond $en "Rates fall" "短期利率下降" }}</text>
+    <text class="svg-small" x="95" y="184">{{ cond $en "3-month Shibor" "三个月期 Shibor" }}</text>
+  </g>
+  <g class="diagram-focus" data-figure-step="1">
+    <text class="svg-small" x="358" y="21">{{ cond $en "Sign restrictions" "符号约束" }}</text>
+    <rect class="svg-panel" x="237" y="39" width="242" height="104" rx="4"/>
+    <text class="svg-main" x="358" y="84">{{ cond $en "Pure easing" "纯净政策冲击" }}</text>
+    <text class="svg-small" x="358" y="114">{{ cond $en "Stock prices rise" "沪深 300 指数上涨" }}</text>
+    <rect class="svg-panel" x="237" y="179" width="242" height="104" rx="4"/>
+    <text class="svg-main" x="358" y="224">{{ cond $en "Information shock" "信息冲击" }}</text>
+    <text class="svg-small" x="358" y="254">{{ cond $en "Stock prices fall" "沪深 300 指数下跌" }}</text>
+  </g>
+  <g class="diagram-focus" data-figure-step="2">
+    <text class="svg-small" x="615" y="21">{{ cond $en "Perception index" "企业感知指数变化" }}</text>
+    <rect class="svg-accent" x="518" y="39" width="194" height="104" rx="4"/>
+    <text class="svg-big svg-white" x="615" y="102">+0.132</text>
+    <rect class="svg-accent" x="518" y="179" width="194" height="104" rx="4"/>
+    <text class="svg-big svg-white" x="615" y="242">−0.322</text>
+  </g>
+</svg>

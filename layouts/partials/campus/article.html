@@ -2,6 +2,8 @@
 <div class="wrap page-heading article-heading">
   <div class="breadcrumb"><a href="{{ .Site.Home.RelPermalink }}">{{ i18n "home" }}</a> / <a href="{{ with .Site.GetPage "/posts" }}{{ .RelPermalink }}{{ end }}">{{ i18n "writing" }}</a></div>
   <h1>{{ $title }}</h1>
+  {{- $links := partialCached "campus/showcase/paper-links.html" . .Lang -}}
+  {{- with index $links .RelPermalink }}<a class="textlink" href="{{ . }}">{{ i18n "paper_visual" }}</a>{{ end -}}
   <div class="article-meta"><span>{{ .Params.author | default .Site.Params.author.name }}</span><span>{{ i18n "published_on" }} {{ .Date.Format "2006-01-02" }}</span>{{ with .Params.subtitle }}<span>{{ . }}</span>{{ end }}</div>
 </div>
 <div class="wrap page-content"><div class="article-layout">

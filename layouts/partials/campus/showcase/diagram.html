@@ -1,0 +1,8 @@
+{{- $key := .Params.showcasekey -}}
+{{- $study := index (partial "campus/showcase/data.html" .).studies $key -}}
+  <div data-study-interactive>
+    <figure class="research-figure"><p class="figure-pan-hint">{{ i18n "scroll_fig" }}</p><div class="figure-scroll" role="region" aria-label="{{ i18n "study_diagram" }}" tabindex="0">{{ partial (printf "campus/showcase/diagrams/%s.html" $key) . }}</div><figcaption>{{ $study.caption }}</figcaption></figure>
+    <div class="diagram-step-buttons" role="group" aria-label="{{ i18n "step_group" }}">{{ range $index, $button := $study.buttons }}<button type="button" data-step="{{ $index }}" aria-pressed="false">{{ $button }}</button>{{ end }}</div>
+    <div class="diagram-explanation" aria-live="polite"><strong data-explanation-title>{{ i18n "step_title" }}</strong><p data-explanation-body>{{ i18n "step_help" }}</p></div>
+    <script type="application/json" data-step-content>{{ $study.steps | jsonify | safeJS }}</script>
+  </div>

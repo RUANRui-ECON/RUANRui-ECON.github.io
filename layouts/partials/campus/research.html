@@ -1,4 +1,5 @@
 {{- $cv := .Site.GetPage "/about" -}}
+{{- $links := partialCached "campus/showcase/paper-links.html" . .Lang -}}
 {{- $en := eq .Lang "en" -}}
 {{- $working := i18n "working_papers" -}}
 {{- $publications := partial "campus/cv-section.html" (dict "Page" $cv "Heading" (i18n "cv_publications") "Next" $working) -}}
@@ -20,7 +21,13 @@
       {{- $reference := replaceRE `^\[[0-9]+\]\s*` "" . -}}
       <article class="publication" data-entry data-group="{{ $lang }}" data-search="{{ $reference | plainify }}">
         {{ $cv.RenderString (dict "display" "block") $reference }}
-        {{- with index $notes (printf "%s%s" $lang $number) }}{{ with $.Site.GetPage (printf "/posts/%s" .) }}<a class="paper-note" href="{{ .RelPermalink }}">{{ i18n "read_paper" }}</a>{{ end }}{{ end -}}
+        {{- $id := printf "%s%s" $lang $number -}}
+        {{- $visual := index $links $id -}}
+        {{- with index $notes $id }}{{ with $.Site.GetPage (printf "/posts/%s" .) }}
+          <a class="paper-note" href="{{ .RelPermalink }}">{{ i18n "read_paper" }}</a>
+          {{- $visual = index $links .RelPermalink | default $visual -}}
+        {{ end }}{{ end -}}
+        {{- with $visual }}<a class="paper-note" href="{{ . }}">{{ i18n "paper_visual" }}</a>{{ end -}}
       </article>
     {{- end -}}
     </section>

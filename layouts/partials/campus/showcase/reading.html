@@ -1,0 +1,17 @@
+{{- $entry := .entry -}}
+{{- $url := $entry.url -}}
+{{- $action := i18n "original_paper" -}}
+{{- with $entry.ref -}}
+  {{- with $.site.GetPage . -}}
+    {{- $url = .RelPermalink -}}
+    {{- $action = i18n (cond (eq .Section "research") "read_study" "read_summary") -}}
+  {{- else }}{{ errorf "Missing research reading: %s" . }}{{ end -}}
+{{- end -}}
+{{- if not $url }}{{ errorf "No link for research reading: %s" $entry.title }}{{ end -}}
+<a class="topic-reading" href="{{ $url }}"{{ if $entry.url }} target="_blank" rel="noopener"{{ end }}>
+  <p class="meta">{{ $entry.journal }}</p>
+  <h3>{{ $entry.title }}</h3>
+  {{ with $entry.authors }}<p class="reading-authors">{{ . }}</p>{{ end }}
+  <p>{{ $entry.description }}</p>
+  <span class="read-action">{{ $action }}{{ if $entry.url }} <span aria-hidden="true">↗</span>{{ end }}</span>
+</a>

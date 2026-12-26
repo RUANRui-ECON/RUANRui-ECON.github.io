@@ -34,6 +34,7 @@ class Page(HTMLParser):
         self.language=''; self.language_switches=[]; self.nav_links=[]
         self.refresh_targets=[]; self.canonical=''
         self.showcase_topics=[]; self.showcase_studies=[]; self.study_keys=[]; self.steps=[]; self.step_contents=[]
+        self.reading_links=[]
         self._step_content=False
         self.feed(text)
     def handle_starttag(self, tag, attrs):
@@ -54,6 +55,7 @@ class Page(HTMLParser):
             if match:self.refresh_targets.append(match.group(1).strip('\"\''))
         if a.get('data-showcase-topic'):self.showcase_topics.append(a['data-showcase-topic'])
         if a.get('data-showcase-study'):self.showcase_studies.append(a['data-showcase-study'])
+        if tag=='a' and 'topic-reading' in a.get('class','').split():self.reading_links.append(a.get('href',''))
         if a.get('data-study-key'):self.study_keys.append(a['data-study-key'])
         if tag=='button' and 'data-step' in a:self.steps.append(a['data-step'])
         if tag=='script' and 'data-step-content' in a:
@@ -160,9 +162,21 @@ def verify_showcase(root, pages, repo):
             page=pages.get(path)
             if not page or page.showcase_topics!=topics or page.showcase_studies!=studies:
                 errors.append(f'{path.relative_to(root)}: incomplete research topics or illustrated studies')
+        recent=[]
         for item in data['topics']:
             path=language_root/item['page'].strip('/')/'index.html'
-            if path not in pages:errors.append(f'{path.relative_to(root)}: missing research topic {item["id"]}')
+            if path not in pages:
+                errors.append(f'{path.relative_to(root)}: missing research topic {item["id"]}');continue
+            links=pages[path].reading_links
+            if len(links)!=len(item['papers']) or not all(links):
+                errors.append(f'{path.relative_to(root)}: incomplete reading list');continue
+            for paper,link in zip(item['papers'],links):
+                if paper.get('url') and link!=paper['url']:
+                    errors.append(f'{path.relative_to(root)}: incorrect paper URL {link}')
+                if paper.get('recent'):recent.append((paper['recent'],link))
+        listing=language_root/'research/index.html'
+        if listing in pages and pages[listing].reading_links!=[link for _,link in sorted(recent,key=lambda p:p[0])]:
+            errors.append(f'{listing.relative_to(root)}: recent publications differ from topic links or order')
         for key,item in data['studies'].items():
             path=language_root/item['page'].strip('/')/'index.html'
             page=pages.get(path)

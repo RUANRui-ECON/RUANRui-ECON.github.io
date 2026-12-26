@@ -1,0 +1,27 @@
+{{- $p := .Params.paper -}}
+{{- $gb := printf "%s. %s[J]. %s, %v, %v" (delimit ($p.gbauthors | default $p.authors) ", ") $p.title $p.journal $p.year $p.volume -}}
+{{- with $p.issue }}{{ $gb = printf "%s(%v)" $gb . }}{{ end -}}
+{{- $gb = printf "%s: %s." $gb ($p.article | default $p.pages) -}}
+{{- $author := printf "{%s}" (delimit $p.authors "} and {") -}}
+{{- with $p.bibauthors }}{{ $author = delimit . " and " }}{{ end -}}
+<noscript><p>{{ $gb }}</p></noscript>
+<dialog aria-labelledby="citeTitle">
+  <button id="close" type="button" aria-label="关闭引用窗口">×</button><h3 id="citeTitle">引用论文</h3>
+  <div class="switch" role="group" aria-label="引用格式">
+    <button type="button" aria-pressed="true">GB/T 7714</button>
+    <button type="button" aria-pressed="false">BibTeX</button>
+  </div>
+  <pre tabindex="0">{{ $gb }}</pre>
+  <pre tabindex="0" hidden>{{ printf "@article{%s," $p.citekey }}
+  author = {{ printf "{%s}," $author }}
+  title = {{ printf "{%s}," $p.title }}
+  journal = {{ printf "{%s}," $p.journal }}
+  year = {{ printf "{%v}," $p.year }}
+  volume = {{ printf "{%v}," $p.volume }}{{ with $p.issue }}
+  number = {{ printf "{%v}," . }}{{ end }}
+  pages = {{ printf "{%s}," (replace ($p.article | default $p.pages) "-" "--") }}{{ with $p.doi }}
+  doi = {{ printf "{%s}," . }}{{ end }}
+  url = {{ printf "{%s}" $p.url }}
+}</pre>
+  <button type="button" id="copyBtn" class="btn primary"><svg aria-hidden="true"><use href="#paper-copy"/></svg><span aria-live="polite">复制引用</span></button>
+</dialog>

@@ -29,6 +29,10 @@
   {{- with resources.Get "campus/home.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end -}}
 {{- end -}}
 {{- with resources.Get "campus/reading.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end -}}
+{{- if .Params.paper -}}
+  {{- with resources.Get "campus/paper.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end -}}
+  {{- with resources.Get "campus/paper.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end -}}
+{{- end -}}
 {{- with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" href="{{ .RelPermalink }}">{{ end -}}
 {{- if .Site.Params.page.math.enable -}}
   {{- with resources.Get "lib/katex/katex.min.css" }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end -}}
